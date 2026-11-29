@@ -349,6 +349,41 @@
       line-height: 1.4;
     }
 
+    .photo-real {
+      position: relative;
+      height: 188px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #e5ded3;
+    }
+
+    .photo-real img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 44%;
+    }
+
+    .photo-credit {
+      position: absolute;
+      right: 7px;
+      bottom: 7px;
+      left: 7px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgb(37 37 34 / 75%);
+      color: white;
+      font-size: 8px;
+      line-height: 1.4;
+    }
+
+    .photo-credit a {
+      color: white;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     .question-label {
       margin: 18px 0 7px;
       color: var(--red-dark);
@@ -579,22 +614,21 @@
   <main class="app">
     <div class="masthead">
       <span class="masthead-mark">Городская игра</span>
-      <span class="demo-chip">Демо · не проверено</span>
+      <span class="demo-chip">Демо · 1 вопрос проверен</span>
     </div>
 
     <header class="hero">
       <div class="hero-kicker">Твой город. Твой уровень.</div>
       <h1>Московский<br>уровень</h1>
-      <p class="hero-copy">Проверь себя в короткой городской викторине. Сейчас это демонстрация интерфейса: места и правильные ответы ещё не подтверждены.</p>
-
+      <p class="hero-copy">Проверь себя в короткой городской викторине. Первый вопрос проверен; следующие две карточки пока остаются демо.</p>
       <div class="hero-stats" aria-label="Статус демо-игры">
         <div class="hero-stat">
           <small>Заданий пройдено</small>
           <strong id="completedStat">0 из 3</strong>
         </div>
         <div class="hero-stat">
-          <small>Демо-баллы за участие</small>
-          <strong id="score">0 демо</strong>
+          <small>Баллы в демо</small>
+          <strong id="score">0</strong>
         </div>
       </div>
     </header>
@@ -621,31 +655,36 @@
           <strong id="finalScore">0</strong>
           <span>демо-баллов</span>
         </div>
-        <p>Баллы начислены за прохождение. Ответы не проверялись, а результат не сохраняется после закрытия или обновления страницы.</p>
+        <p>Первая карточка проверена, остальные были демо. Ответы и баллы видны только в этой сессии и сбросятся после обновления страницы.</p>
         <div class="return-note">Возвращайся завтра за новым заданием</div>
       </section>
     </section>
 
     <footer class="footer">
       <strong>МОСКОВСКИЙ УРОВЕНЬ · ДЕМО-ВЕРСИЯ</strong>
-      За каждый выбранный вариант начисляются 3 демо-балла за участие. Правильность ответов не проверяется. В демо задания не обновляются автоматически, а прогресс сбрасывается после перезагрузки.
+      В первой карточке 3 балла начисляются за правильный ответ. За два демо-вопроса — по 3 балла за участие. Прогресс сбросится после обновления страницы; новые задания автоматически не загружаются.
     </footer>
   </main>
 
   <script>
-    // Демонстрационные варианты из исходной страницы. Здесь намеренно нет ключей правильных ответов.
+    // В первой карточке ответ проверен; две следующие карточки остаются демо без ключей.
     const questions = [
       {
-        prompt: "Какая станция метро ближе всего?",
-        answers: ["Арбатская", "Китай-город", "Парк культуры"]
+        prompt: "Какая станция метро находится рядом с Музеем космонавтики?",
+        answers: ["ВДНХ", "Театральная", "Киевская"],
+        verified: true,
+        correctIndex: 0,
+        image: "https://upload.wikimedia.org/wikipedia/commons/2/28/The_Museum_of_Cosmonautics_Moscow.jpg"
       },
       {
         prompt: "Какая станция метро ближе всего?",
-        answers: ["ВДНХ", "Театральная", "Киевская"]
+        answers: ["Арбатская", "Китай-город", "Парк культуры"],
+        verified: false
       },
       {
         prompt: "Какая станция метро ближе всего?",
-        answers: ["Маяковская", "Курская", "Сокольники"]
+        answers: ["Маяковская", "Курская", "Сокольники"],
+        verified: false
       }
     ];
 
@@ -655,10 +694,9 @@
 
     function updateProgress() {
       const count = `${completed} из ${questions.length}`;
-
       document.getElementById("counter").textContent = count;
       document.getElementById("completedStat").textContent = count;
-      document.getElementById("score").textContent = `${score} демо`;
+      document.getElementById("score").textContent = String(score);
       document.getElementById("progress").style.width =
         `${(completed / questions.length) * 100}%`;
       document.getElementById("progressBar").setAttribute(
@@ -701,8 +739,31 @@
       const answers = card.querySelector(".answers");
       const result = card.querySelector(".result-message");
       const nextButton = card.querySelector(".next-button");
-
       questionTitle.textContent = question.prompt;
+
+      const photoArea = card.querySelector(".photo-placeholder");
+      const questionLabel = card.querySelector(".question-label");
+      const questionNote = card.querySelector(".question-note");
+      const verificationBadge = card.querySelector(".unverified-pill");
+
+      if (question.verified) {
+        photoArea.className = "photo-real";
+        photoArea.innerHTML = `
+          <img src="${question.image}" alt="Музей космонавтики в Москве" loading="lazy">
+          <div class="photo-credit">
+            Фото Marajozkee /
+            <a href="https://commons.wikimedia.org/wiki/File:The_Museum_of_Cosmonautics_Moscow.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+          </div>
+        `;
+        questionLabel.textContent = "Задание дня · ответ проверен";
+        questionNote.textContent = "Музей находится в двух минутах ходьбы от станции метро ВДНХ.";
+        verificationBadge.textContent = "Ответ проверен";
+      } else {
+        questionLabel.textContent = "Демо-вопрос · место не указано";
+        questionNote.textContent = "Это макет задания: локация и правильный вариант пока не заданы.";
+        verificationBadge.textContent = "Ответ не проверен";
+      }
 
       question.answers.forEach((answer, answerIndex) => {
         const button = document.createElement("button");
@@ -726,16 +787,27 @@
           button.classList.add("is-selected");
           button.setAttribute("aria-pressed", "true");
 
-          score += pointsPerAnswer;
           completed += 1;
-          updateProgress();
-
           const strong = document.createElement("strong");
-          strong.textContent = `Вариант отмечен · +${pointsPerAnswer} демо-балла.`;
-          result.replaceChildren(
-            strong,
-            document.createTextNode(" Баллы начислены за участие. Правильность ответа не проверена.")
-          );
+          let resultDetail;
+
+          if (question.verified) {
+            if (answerIndex === question.correctIndex) {
+              score += pointsPerAnswer;
+              strong.textContent = `Верно · +${pointsPerAnswer} балла.`;
+              resultDetail = " Станция ВДНХ находится рядом с музеем.";
+            } else {
+              strong.textContent = "Ответ не совпал.";
+              resultDetail = ` Правильный вариант: ${question.answers[question.correctIndex]}. Баллы за эту карточку не начислены.`;
+            }
+          } else {
+            score += pointsPerAnswer;
+            strong.textContent = `+${pointsPerAnswer} демо-балла за участие.`;
+            resultDetail = " Ответ не проверен, поэтому баллы не связаны с правильностью.";
+          }
+
+          updateProgress();
+          result.replaceChildren(strong, document.createTextNode(resultDetail));
           result.classList.add("is-visible");
 
           nextButton.textContent =
