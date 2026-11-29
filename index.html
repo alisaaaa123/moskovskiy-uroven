@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Московский уровень</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 18px;
+      font-family: Arial, sans-serif;
+      background: #f4f2ee;
+      color: #242424;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .header {
+      background: #252525;
+      color: white;
+      padding: 24px;
+      border-radius: 22px;
+    }
+
+    h1 { margin: 0 0 8px; }
+    .muted { opacity: .75; }
+
+    .score {
+      margin-top: 20px;
+      font-size: 15px;
+    }
+
+    .card {
+      margin-top: 20px;
+      padding: 22px;
+      background: white;
+      border-radius: 20px;
+    }
+
+    .photo {
+      height: 190px;
+      display: grid;
+      place-items: center;
+      background: #e8e4dc;
+      border-radius: 14px;
+      color: #68645e;
+      text-align: center;
+    }
+
+    .answers {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      background: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:active { background: #eee; }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="header">
+      <h1>Московский уровень</h1>
+      <div class="muted">Узнай, насколько хорошо ты знаешь Москву</div>
+      <div class="score">⭐ Твои баллы: <span id="score">0</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Задание 1 из 3</h2>
+      <p>На какой станции метро находится эта локация?</p>
+
+      <div class="photo">
+        Здесь появится фотография<br>московской локации
+      </div>
+
+      <div class="answers">
+        <button onclick="answer(this, false)">Арбатская</button>
+        <button onclick="answer(this, true)">Китай-город</button>
+        <button onclick="answer(this, false)">Парк культуры</button>
+      </div>
+
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <script>
+    let score = 0;
+    let answered = false;
+
+    function answer(button, correct) {
+      if (answered) return;
+      answered = true;
+
+      if (correct) {
+        score += 3;
+        document.getElementById("score").textContent = score;
+        document.getElementById("result").textContent =
+          "Верно! +3 балла 🎉";
+      } else {
+        document.getElementById("result").textContent =
+          "Пока неверно! Попробуй следующее задание.";
+      }
+    }
+
+    if (window.Telegram?.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+  </script>
+</body>
+</html>
