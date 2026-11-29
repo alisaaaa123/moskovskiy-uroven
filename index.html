@@ -172,22 +172,11 @@
     .question-note { margin: 8px 0 14px; color: var(--muted); font-size: 11px; line-height: 1.55; }
     .answers { display: grid; gap: 8px; }
 
-    .answer-button {
-      display: flex;
-      width: 100%;
-      min-height: 48px;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 13px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fbf9f5;
-      color: var(--ink);
-      cursor: pointer;
-      text-align: left;
-      transition: border-color .18s ease, background .18s ease, transform .18s ease;
-    }
+    .answer-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #d9d2c8;
+  background: #fff;
+}
 
     .answer-button:hover:not(:disabled) { transform: translateY(-1px); border-color: rgb(165 44 59 / 48%); background: #fff; }
     .answer-button:focus-visible, .next-button:focus-visible { outline: 3px solid rgb(165 44 59 / 25%); outline-offset: 3px; }
