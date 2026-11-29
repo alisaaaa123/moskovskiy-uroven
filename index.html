@@ -160,9 +160,6 @@
     .photo-real img[hidden] { display: none; }
     .photo-caption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; min-height: 82px; flex-direction: column; justify-content: end; padding: 25px 13px 12px; background: linear-gradient(transparent, rgb(25 24 23 / 76%)); color: white; }
     .photo-location { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.2; }
-    .photo-subtitle { margin-top: 3px; color: rgb(255 255 255 / 82%); font-size: 9px; line-height: 1.35; }
-    .photo-credit { display: flex; justify-content: space-between; gap: 8px; margin: 7px 2px 0; color: #817b72; font-size: 8px; line-height: 1.45; }
-    .photo-credit a { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
     .photo-fallback { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; background: linear-gradient(145deg, #eee5d9, #f7f1e8 54%, #e5ded3); color: var(--graphite); text-align: center; }
     .photo-fallback[hidden] { display: none; }
     .photo-fallback strong { font-family: var(--serif); font-size: 21px; }
@@ -314,13 +311,9 @@
       {
         place: "Музей космонавтики",
         photoAlt: "Музей космонавтики у монумента Покорителям космоса в Москве",
-        photoSubtitle: "Вход со стороны ВДНХ",
         photoPosition: "center 54%",
-        photoCredit: "Фото: Музей космонавтики · CC0",
-        photoPage: "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%9F%D0%BE%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B0._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B8%D0%BA%D0%B8_%D1%81%D0%BE_%D0%B2%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%92%D0%94%D0%9D%D0%A5._%2814746777384%29.jpg",
-        licensePage: "https://creativecommons.org/publicdomain/zero/1.0/",
         explanation: "Музей космонавтики находится у станции метро «ВДНХ», в основании монумента Покорителям космоса.",
-        prompt: "Какая станция метро находится рядом?",
+        prompt: "Какая станция метро ближе всего?",
         answers: ["ВДНХ", "Театральная", "Киевская"],
         correctIndex: 0,
         image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%9F%D0%BE%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B0._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B8%D0%BA%D0%B8_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%92%D0%94%D0%9D%D0%A5._%2814746777384%29.jpg/1280px-%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%9F%D0%BE%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B0._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B8%D0%BA%D0%B8_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%92%D0%94%D0%9D%D0%A5._%2814746777384%29.jpg"
@@ -337,17 +330,13 @@
       },
       {
         place: "Большой театр",
-        photoAlt: "Фасад Большого театра в Москве",
-        photoSubtitle: "Театральная площадь",
+        photoAlt: "Большой театр в Москве",
         photoPosition: "center 56%",
-        photoCredit: "Фото: Юрий Д.К. · CC BY 4.0",
-        photoPage: "https://commons.wikimedia.org/wiki/File:Bolshoi_Theatre_-_Moscow_-_2024-8.jpg",
-        licensePage: "https://creativecommons.org/licenses/by/4.0/",
-        explanation: "В городском путеводителе рядом с Большим театром указана станция «Театральная».",
-        prompt: "Какая станция метро находится рядом с Большим театром?",
+        explanation: "Рядом с Большим театром находится станция «Театральная».",
+        prompt: "Какая станция метро ближе всего?",
         answers: ["Театральная", "ВДНХ", "Сокольники"],
         correctIndex: 0,
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Bolshoi_Theatre_-_Moscow_-_2024-8.jpg/1280px-Bolshoi_Theatre_-_Moscow_-_2024-8.jpg"
+        image: "https://upload.wikimedia.org/wikipedia/commons/2/23/Bolshoi_Theatre_1930.jpg"
       }
     ];
 
@@ -404,12 +393,8 @@
             <div class="photo-real" style="--photo-position:${question.photoPosition}">
               <img src="${question.image}" alt="${question.photoAlt}" loading="lazy">
               <div class="photo-fallback" hidden><strong>${question.place}</strong><span>Фотография временно недоступна. Вопрос и варианты ответа работают.</span></div>
-              <div class="photo-caption">
-                <span class="photo-location">${question.place}</span>
-                ${question.photoSubtitle ? `<span class="photo-subtitle">${question.photoSubtitle}</span>` : ""}
-              </div>
+              <div class="photo-caption"><span class="photo-location">${question.place}</span></div>
             </div>
-            ${question.photoCredit ? `<figcaption class="photo-credit"><span>${question.photoCredit} · кадрирование</span><span><a href="${question.photoPage}" target="_blank" rel="noopener">Фото</a> · <a href="${question.licensePage}" target="_blank" rel="noopener">лицензия</a></span></figcaption>` : ""}
           </figure>
           <div class="question-label">Демо-вопрос · факт проверен</div>
           <h3 class="question-title" id="question-${index + 1}"></h3>
