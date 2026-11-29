@@ -160,6 +160,8 @@
     .photo-real img[hidden] { display: none; }
     .photo-caption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; min-height: 82px; flex-direction: column; justify-content: end; padding: 25px 13px 12px; background: linear-gradient(transparent, rgb(25 24 23 / 76%)); color: white; }
     .photo-location { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.2; }
+    .photo-credit { margin-top: 5px; color: #817b72; font-size: 8px; line-height: 1.45; }
+    .photo-credit a { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
     .photo-fallback { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; background: linear-gradient(145deg, #eee5d9, #f7f1e8 54%, #e5ded3); color: var(--graphite); text-align: center; }
     .photo-fallback[hidden] { display: none; }
     .photo-fallback strong { font-family: var(--serif); font-size: 21px; }
@@ -336,7 +338,8 @@
         prompt: "Какая станция метро ближе всего?",
         answers: ["Театральная", "ВДНХ", "Сокольники"],
         correctIndex: 0,
-        image: "https://upload.wikimedia.org/wikipedia/commons/2/23/Bolshoi_Theatre_1930.jpg"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Bolshoi_Theatre_-_Moscow_-_2024-8.jpg/1280px-Bolshoi_Theatre_-_Moscow_-_2024-8.jpg",
+        photoCredit: '<a href="https://commons.wikimedia.org/wiki/File:Bolshoi_Theatre_-_Moscow_-_2024-8.jpg" target="_blank" rel="noopener">Фото: Юрий Д.К.</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'
       }
     ];
 
@@ -395,6 +398,7 @@
               <div class="photo-fallback" hidden><strong>${question.place}</strong><span>Фотография временно недоступна. Вопрос и варианты ответа работают.</span></div>
               <div class="photo-caption"><span class="photo-location">${question.place}</span></div>
             </div>
+            ${question.photoCredit ? `<figcaption class="photo-credit">${question.photoCredit}</figcaption>` : ""}
           </figure>
           <div class="question-label">Демо-вопрос · факт проверен</div>
           <h3 class="question-title" id="question-${index + 1}"></h3>
@@ -479,7 +483,6 @@
       const taskList = document.getElementById("tasks");
       taskList.replaceChildren(createTask(questions[index], index));
       document.getElementById("completionPanel").hidden = true;
-      taskList.querySelector(".answer-button")?.focus({ preventScroll: true });
     }
 
     function renderSummary() {
