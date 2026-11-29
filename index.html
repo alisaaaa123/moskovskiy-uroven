@@ -1,310 +1,667 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Московский уровень</title>
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="Демо-версия игры «Московский уровень».">
+  <title>Московский уровень — демо</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffdf9;
+      --cream: #f4f0e8;
+      --cream-deep: #e9e2d7;
+      --graphite: #252522;
+      --graphite-soft: #393834;
+      --ink: #292824;
+      --muted: #77736b;
+      --line: #e8e2d8;
+      --red: #a52c3b;
+      --red-dark: #842331;
+      --red-pale: #f7e9e9;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Manrope", Arial, sans-serif;
+      --shadow: 0 18px 50px rgb(48 38 28 / 8%);
+    }
+
     * { box-sizing: border-box; }
 
-   body {
-  margin: 0;
-  padding: 20px 16px 35px;
-  font-family: 'Manrope', sans-serif;
-  background: #F5F1E9;
-  color: #252525;
-}
+    html { scroll-behavior: smooth; }
 
-    .app { max-width: 480px; margin: auto; }
-
-    .hero {
-      background: #252525;
-      color: white;
-      padding: 25px;
-      border-radius: 24px;
+    body {
+      min-width: 320px;
+      margin: 0;
+      padding: 22px 16px 42px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgb(165 44 59 / 5%), transparent 34rem),
+        var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
 
-    .tag {
-      color: #f2c66d;
-      font-size: 12px;
-      letter-spacing: 2px;
-      font-weight: bold;
-    }
+    button { font: inherit; }
+    .app { width: min(100%, 520px); margin: 0 auto; }
 
-    h1 { font-size: 29px; margin: 12px 0 7px; }
-    .subtitle { color: #d1d1d1; font-size: 14px; }
-
-    .stats {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 23px;
-      gap: 12px;
-    }
-
-    .stat {
-      background: #3b3b3b;
-      border-radius: 14px;
-      padding: 12px;
-      flex: 1;
-    }
-
-    .stat small { color: #c9c9c9; display: block; }
-    .stat strong { font-size: 21px; display: block; margin-top: 5px; }
-
-    .section-title {
+    .masthead {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 25px 2px 13px;
+      margin: 0 4px 14px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
 
-    .section-title h2 { font-size: 19px; margin: 0; }
-
-    .task {
-      background: white;
-      border-radius: 20px;
-      padding: 17px;
-      margin-bottom: 15px;
-      box-shadow: 0 3px 15px #00000008;
+    .masthead-mark { display: inline-flex; align-items: center; gap: 8px; }
+    .masthead-mark::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      content: "";
     }
 
-    .task-top {
+    .demo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 1px solid rgb(165 44 59 / 24%);
+      border-radius: 999px;
+      background: rgb(255 253 249 / 65%);
+      color: var(--red-dark);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 26px 23px;
+      border-radius: 25px;
+      background: var(--graphite);
+      color: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -95px;
+      right: -88px;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgb(255 255 255 / 9%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 25px rgb(255 255 255 / 2%), 0 0 0 52px rgb(255 255 255 / 2%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      position: relative;
+      z-index: 1;
+      color: #e4b9bd;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, .question-title { font-family: var(--serif); font-weight: 600; }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 390px;
+      margin: 13px 0 9px;
+      font-size: clamp(35px, 9vw, 48px);
+      letter-spacing: -.045em;
+      line-height: 1.02;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 350px;
+      margin: 0;
+      color: #d3d0c9;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .hero-stat {
+      min-width: 0;
+      padding: 12px 13px;
+      border: 1px solid rgb(255 255 255 / 9%);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 5%);
+    }
+
+    .hero-stat small {
+      display: block;
+      color: #c3c0b9;
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+
+    .hero-stat strong {
+      display: block;
+      overflow: hidden;
+      margin-top: 5px;
+      color: var(--paper);
+      font-size: 15px;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .section-heading {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      color: #777;
-      margin-bottom: 13px;
+      align-items: end;
+      gap: 14px;
+      margin: 29px 3px 12px;
     }
 
-    .photo {
-      height: 145px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #c8b9a2, #77796f);
-      display: grid;
-      place-items: center;
-      color: white;
-      text-align: center;
-      font-size: 15px;
-      padding: 15px;
+    .section-heading h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -.035em;
+      line-height: 1.1;
     }
 
-    .question { font-size: 16px; font-weight: bold; margin: 17px 0 12px; }
-
-    .answers { display: grid; gap: 9px; }
-
-    .answers button {
-      background: #faf9f7;
-      border: 1px solid #e8e5df;
-      border-radius: 12px;
-      padding: 13px;
-      text-align: left;
-      font-size: 15px;
-      color: #292929;
-      cursor: pointer;
+    .section-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
     }
 
-    .answers button:disabled { opacity: .8; }
-    .answers button.selected { border-color: #333; background: #eeeae2; }
+    .counter {
+      flex: 0 0 auto;
+      padding-bottom: 3px;
+      color: var(--graphite);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .result { margin-top: 12px; font-size: 14px; font-weight: bold; }
-
-    .progress {
-      height: 8px;
-      background: #e6e2da;
-      border-radius: 10px;
+    .progress-wrap {
+      height: 5px;
       overflow: hidden;
-      margin-top: 12px;
+      margin: 0 3px 16px;
+      border-radius: 99px;
+      background: #e2dbd0;
     }
 
     .progress-fill {
-      height: 100%;
       width: 0;
-      background: #b58b45;
-      transition: width .3s;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--red);
+      transition: width .35s ease;
+    }
+
+    .task-card {
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgb(65 54 43 / 5%);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgb(48 38 28 / 5%);
+    }
+
+    .task-content { padding: 18px 18px 19px; }
+
+    .task-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .task-number {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .unverified-pill {
+      flex: 0 0 auto;
+      padding: 6px 8px;
+      border-radius: 99px;
+      background: var(--red-pale);
+      color: var(--red-dark);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      display: grid;
+      min-height: 188px;
+      overflow: hidden;
+      align-content: end;
+      padding: 19px;
+      border: 1px solid #e6d9cc;
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, transparent 0 48%, rgb(165 44 59 / 7%) 48% 49%, transparent 49% 100%),
+        linear-gradient(35deg, transparent 0 60%, rgb(37 37 34 / 5%) 60% 61%, transparent 61% 100%),
+        linear-gradient(145deg, #eee5d9, #f7f1e8 54%, #e5ded3);
+      isolation: isolate;
+    }
+
+    .photo-placeholder::before,
+    .photo-placeholder::after {
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgb(132 35 49 / 18%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .photo-placeholder::before {
+      top: 19px;
+      right: 23px;
+      width: 95px;
+      height: 122px;
+      border-radius: 48px 48px 6px 6px;
+      box-shadow: inset 0 0 0 9px rgb(255 253 249 / 26%);
+    }
+
+    .photo-placeholder::after {
+      top: 38px;
+      right: 49px;
+      width: 42px;
+      height: 83px;
+      border-radius: 24px 24px 2px 2px;
+      background: rgb(255 253 249 / 18%);
+    }
+
+    .photo-index {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid rgb(37 37 34 / 14%);
+      border-radius: 50%;
+      color: var(--red-dark);
+      font-family: var(--serif);
+      font-size: 15px;
+    }
+
+    .photo-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--red-dark);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .photo-title {
+      display: block;
+      max-width: 230px;
+      color: var(--graphite);
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      line-height: 1.15;
+    }
+
+    .photo-note {
+      display: block;
+      margin-top: 5px;
+      color: #68635c;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .question-label {
+      margin: 18px 0 7px;
+      color: var(--red-dark);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .question-title {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+
+    .question-note {
+      margin: 8px 0 14px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .answers { display: grid; gap: 8px; }
+
+    .answer-button {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbf9f5;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .answer-button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgb(165 44 59 / 48%);
+      background: #fff;
+    }
+
+    .answer-button:focus-visible {
+      outline: 3px solid rgb(165 44 59 / 25%);
+      outline-offset: 2px;
+    }
+
+    .answer-button:disabled { cursor: default; }
+
+    .answer-index {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #e3ddd3;
+      border-radius: 50%;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .answer-text { flex: 1; font-size: 13px; font-weight: 700; }
+
+    .answer-button.is-selected {
+      border-color: var(--red);
+      background: var(--red-pale);
+      color: var(--red-dark);
+    }
+
+    .answer-button.is-selected .answer-index {
+      border-color: var(--red);
+      background: var(--red);
+      color: white;
+    }
+
+    .result-message {
+      display: none;
+      margin: 13px 0 0;
+      padding: 12px 13px;
+      border-left: 3px solid var(--red);
+      border-radius: 0 10px 10px 0;
+      background: #f8f1eb;
+      color: #514b44;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .result-message.is-visible { display: block; }
+    .result-message strong { color: var(--graphite); }
+
+    .completion-panel {
+      margin: 4px 0 16px;
+      padding: 19px;
+      border: 1px solid rgb(165 44 59 / 18%);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fffaf6, #f7e9e9);
+    }
+
+    .completion-panel[hidden] { display: none; }
+
+    .completion-kicker {
+      color: var(--red-dark);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .completion-panel h2 {
+      margin: 7px 0 5px;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+
+    .completion-panel p {
+      margin: 0;
+      color: #625a53;
+      font-size: 12px;
+      line-height: 1.6;
     }
 
     .footer {
+      margin: 23px 8px 0;
+      color: #827d74;
+      font-size: 10px;
+      line-height: 1.65;
       text-align: center;
-      color: #888;
-      font-size: 12px;
-      margin-top: 24px;
     }
-    /* Заголовки в редакционном стиле */
-h1, h2, .question {
-  font-family: 'Playfair Display', serif;
-  font-weight: 600;
-}
 
-/* Главный заголовок */
-h1 {
-  font-size: 34px;
-  line-height: 1.12;
-  letter-spacing: -0.8px;
-}
+    .footer strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--graphite);
+      font-size: 9px;
+      letter-spacing: .16em;
+    }
 
-/* Заголовки разделов */
-.section-title h2 {
-  font-size: 25px;
-}
+    @media (max-width: 380px) {
+      body { padding: 14px 12px 30px; }
+      .hero { padding: 23px 19px 19px; }
+      .task-content { padding: 15px; }
+      .photo-placeholder { min-height: 170px; }
+      .section-heading h2 { font-size: 25px; }
+    }
 
-/* Вопросы в карточках */
-.question {
-  font-size: 23px;
-  line-height: 1.25;
-}
-
-/* Основной текст и кнопки */
-button, .subtitle, .stat, .task-top {
-  font-family: 'Manrope', sans-serif;
-}
-
-/* Верхняя маленькая надпись */
-.tag {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
-  letter-spacing: 2.5px;
-  font-size: 10px;
-}
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-<main class="app">
-
-  <header class="hero">
-    <div class="tag">ТВОЙ ГОРОД. ТВОЙ УРОВЕНЬ.</div>
-    <h1>Московский<br>уровень</h1>
-    <div class="subtitle">Проверь, насколько хорошо ты знаешь Москву</div>
-
-    <div class="stats">
-      <div class="stat">
-        <small>Твои баллы</small>
-        <strong id="score">0 ⭐</strong>
-      </div>
-      <div class="stat">
-        <small>Твой статус</small>
-        <strong id="level">Турист</strong>
-      </div>
+  <main class="app">
+    <div class="masthead">
+      <span class="masthead-mark">Городская игра</span>
+      <span class="demo-chip">Демо · не проверено</span>
     </div>
-  </header>
 
-  <div class="section-title">
-    <h2>Задания дня</h2>
-    <span id="counter">0 из 3</span>
-  </div>
+    <header class="hero">
+      <div class="hero-kicker">Твой город. Твой уровень.</div>
+      <h1>Московский<br>уровень</h1>
+      <p class="hero-copy">Проверь себя в короткой городской викторине. Сейчас это демонстрация интерфейса: места и правильные ответы ещё не подтверждены.</p>
 
-  <div class="progress">
-    <div class="progress-fill" id="progress"></div>
-  </div>
-
-  <section id="tasks"></section>
-
-  <div class="footer">
-    МОСКОВСКИЙ УРОВЕНЬ · ДЕМО-ВЕРСИЯ
-  </div>
-</main>
-
-<script>
-const questions = [
-  {
-    place: "Тестовая фотография локации №1",
-    answers: ["Арбатская", "Китай-город", "Парк культуры"],
-    correct: 1
-  },
-  {
-    place: "Тестовая фотография локации №2",
-    answers: ["ВДНХ", "Театральная", "Киевская"],
-    correct: 0
-  },
-  {
-    place: "Тестовая фотография локации №3",
-    answers: ["Маяковская", "Курская", "Сокольники"],
-    correct: 2
-  }
-];
-
-let score = 0;
-let completed = 0;
-
-function getLevel(points) {
-  if (points >= 150) return "Легенда";
-  if (points >= 90) return "Знаток";
-  if (points >= 50) return "Коренной";
-  if (points >= 25) return "Местный";
-  if (points >= 10) return "Приезжий";
-  return "Турист";
-}
-
-function renderTasks() {
-  const container = document.getElementById("tasks");
-
-  questions.forEach((question, index) => {
-    const card = document.createElement("article");
-    card.className = "task";
-    card.innerHTML = `
-      <div class="task-top">
-        <span>ЗАДАНИЕ ${index + 1}</span>
-        <span>+3 балла</span>
+      <div class="hero-stats" aria-label="Статус демо-игры">
+        <div class="hero-stat">
+          <small>Заданий пройдено</small>
+          <strong id="completedStat">0 из 3</strong>
+        </div>
+        <div class="hero-stat">
+          <small>Баллы</small>
+          <strong id="score">— до проверки</strong>
+        </div>
       </div>
-      <div class="photo">${question.place}<br>Фото добавим позже</div>
-      <div class="question">Какая станция метро ближе всего?</div>
-      <div class="answers">
-        ${question.answers.map((answer, i) =>
-          `<button type="button" data-index="${i}">${answer}</button>`
-        ).join("")}
+    </header>
+
+    <section aria-labelledby="tasksHeading">
+      <div class="section-heading">
+        <div>
+          <h2 id="tasksHeading">Задания дня</h2>
+          <p>Три карточки для демонстрации игры</p>
+        </div>
+        <span class="counter" id="counter" aria-live="polite">0 из 3</span>
       </div>
-      <div class="result" aria-live="polite"></div>
-    `;
 
-    const buttons = card.querySelectorAll("button");
-    const result = card.querySelector(".result");
+      <div class="progress-wrap" role="progressbar" aria-label="Демо-задания пройдены" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progress"></div>
+      </div>
 
-    buttons.forEach(button => {
-      button.addEventListener("click", () => {
-        if (button.disabled) return;
+      <div id="tasks"></div>
 
-        const choice = Number(button.dataset.index);
-        buttons.forEach(b => b.disabled = true);
-        button.classList.add("selected");
+      <section class="completion-panel" id="completionPanel" aria-live="polite" hidden>
+        <div class="completion-kicker">Демо завершено</div>
+        <h2>Все карточки пройдены</h2>
+        <p>Ответы отмечены только в этой открытой странице. Проверки фактов и начисления баллов пока нет.</p>
+      </section>
+    </section>
 
-        if (choice === question.correct) {
-          score += 3;
-          result.textContent = "Верно! +3 балла ⭐";
-        } else {
-          result.textContent =
-            "Ответ не совпал. Правильный вариант: " +
-            question.answers[question.correct];
-        }
+    <footer class="footer">
+      <strong>МОСКОВСКИЙ УРОВЕНЬ · ДЕМО-ВЕРСИЯ</strong>
+      Ответы и прогресс не сохраняются: после обновления страницы всё начнётся заново.
+    </footer>
+  </main>
 
-        completed++;
-        document.getElementById("score").textContent = score + " ⭐";
-        document.getElementById("level").textContent = getLevel(score);
-        document.getElementById("counter").textContent =
-          completed + " из 3";
-        document.getElementById("progress").style.width =
-          (completed / 3 * 100) + "%";
+  <script>
+    // Демонстрационные варианты из исходной страницы. Здесь намеренно нет ключей правильных ответов.
+    const questions = [
+      {
+        prompt: "Какая станция метро ближе всего?",
+        answers: ["Арбатская", "Китай-город", "Парк культуры"]
+      },
+      {
+        prompt: "Какая станция метро ближе всего?",
+        answers: ["ВДНХ", "Театральная", "Киевская"]
+      },
+      {
+        prompt: "Какая станция метро ближе всего?",
+        answers: ["Маяковская", "Курская", "Сокольники"]
+      }
+    ];
 
-        if (completed === 3) {
-          result.textContent += " Все задания пройдены!";
-        }
+    let completed = 0;
+
+    function updateProgress() {
+      const count = `${completed} из ${questions.length}`;
+      document.getElementById("counter").textContent = count;
+      document.getElementById("completedStat").textContent = count;
+      document.getElementById("progress").style.width = `${(completed / questions.length) * 100}%`;
+      document.getElementById("progressBar").setAttribute("aria-valuenow", String(completed));
+
+      if (completed === questions.length) {
+        document.getElementById("completionPanel").hidden = false;
+      }
+    }
+
+    function createTask(question, index) {
+      const card = document.createElement("article");
+      card.className = "task-card";
+      card.setAttribute("aria-labelledby", `question-${index + 1}`);
+      card.innerHTML = `
+        <div class="task-content">
+          <div class="task-meta">
+            <span class="task-number">Демо-вопрос ${String(index + 1).padStart(2, "0")}</span>
+            <span class="unverified-pill">Ответ не проверен</span>
+          </div>
+          <div class="photo-placeholder" role="img" aria-label="Здесь будет проверенная фотография места">
+            <span class="photo-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+            <span>
+              <span class="photo-label">Фото места</span>
+              <span class="photo-title">Появится после проверки</span>
+              <span class="photo-note">Здесь будет снимок подтверждённой локации</span>
+            </span>
+          </div>
+          <div class="question-label">Демо-вопрос · место не указано</div>
+          <h3 class="question-title" id="question-${index + 1}"></h3>
+          <p class="question-note">Это макет задания: локация и правильный вариант пока не заданы.</p>
+          <div class="answers" role="group" aria-label="Выберите демо-вариант"></div>
+          <p class="result-message" aria-live="polite"></p>
+        </div>
+      `;
+
+      const questionTitle = card.querySelector(".question-title");
+      const answers = card.querySelector(".answers");
+      const result = card.querySelector(".result-message");
+      questionTitle.textContent = question.prompt;
+
+      question.answers.forEach((answer, answerIndex) => {
+        const button = document.createElement("button");
+        button.className = "answer-button";
+        button.type = "button";
+        button.innerHTML = `<span class="answer-index" aria-hidden="true">${String.fromCharCode(65 + answerIndex)}</span><span class="answer-text"></span>`;
+        button.querySelector(".answer-text").textContent = answer;
+        button.addEventListener("click", () => {
+          if (button.disabled) return;
+
+          answers.querySelectorAll("button").forEach((option) => {
+            option.disabled = true;
+            option.setAttribute("aria-pressed", "false");
+          });
+          button.classList.add("is-selected");
+          button.setAttribute("aria-pressed", "true");
+
+          result.innerHTML = "";
+          const strong = document.createElement("strong");
+          strong.textContent = "Вариант отмечен.";
+          result.append(strong, document.createTextNode(" Ответ не проверен, баллы не начислены. Проверка появится после добавления фото и подтверждённого ответа."));
+          result.classList.add("is-visible");
+
+          completed += 1;
+          updateProgress();
+        });
+        button.setAttribute("aria-pressed", "false");
+        answers.append(button);
       });
-    });
 
-    container.appendChild(card);
-  });
-}
+      return card;
+    }
 
-renderTasks();
+    const taskList = document.getElementById("tasks");
+    questions.forEach((question, index) => taskList.append(createTask(question, index)));
 
-if (window.Telegram?.WebApp) {
-  Telegram.WebApp.ready();
-  Telegram.WebApp.expand();
-}
-</script>
+    if (window.Telegram?.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+  </script>
 </body>
 </html>
