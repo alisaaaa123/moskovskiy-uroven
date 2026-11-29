@@ -3,7 +3,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Московский уровень</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -11,121 +11,260 @@
 
     body {
       margin: 0;
-      padding: 24px 18px;
+      padding: 20px 16px 35px;
       font-family: Arial, sans-serif;
-      background: #f4f2ee;
+      background: #f5f3ef;
       color: #242424;
     }
 
-    .app {
-      max-width: 480px;
-      margin: auto;
-    }
+    .app { max-width: 480px; margin: auto; }
 
-    .header {
+    .hero {
       background: #252525;
       color: white;
-      padding: 24px;
-      border-radius: 22px;
+      padding: 25px;
+      border-radius: 24px;
     }
 
-    h1 { margin: 0 0 8px; }
-    .muted { opacity: .75; }
-
-    .score {
-      margin-top: 20px;
-      font-size: 15px;
+    .tag {
+      color: #f2c66d;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: bold;
     }
 
-    .card {
-      margin-top: 20px;
-      padding: 22px;
+    h1 { font-size: 29px; margin: 12px 0 7px; }
+    .subtitle { color: #d1d1d1; font-size: 14px; }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 23px;
+      gap: 12px;
+    }
+
+    .stat {
+      background: #3b3b3b;
+      border-radius: 14px;
+      padding: 12px;
+      flex: 1;
+    }
+
+    .stat small { color: #c9c9c9; display: block; }
+    .stat strong { font-size: 21px; display: block; margin-top: 5px; }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 25px 2px 13px;
+    }
+
+    .section-title h2 { font-size: 19px; margin: 0; }
+
+    .task {
       background: white;
       border-radius: 20px;
+      padding: 17px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 15px #00000008;
+    }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 13px;
     }
 
     .photo {
-      height: 190px;
+      height: 145px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #c8b9a2, #77796f);
       display: grid;
       place-items: center;
-      background: #e8e4dc;
-      border-radius: 14px;
-      color: #68645e;
+      color: white;
       text-align: center;
-    }
-
-    .answers {
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    button {
+      font-size: 15px;
       padding: 15px;
-      border: 1px solid #ddd;
+    }
+
+    .question { font-size: 16px; font-weight: bold; margin: 17px 0 12px; }
+
+    .answers { display: grid; gap: 9px; }
+
+    .answers button {
+      background: #faf9f7;
+      border: 1px solid #e8e5df;
       border-radius: 12px;
-      background: white;
-      font-size: 16px;
+      padding: 13px;
+      text-align: left;
+      font-size: 15px;
+      color: #292929;
       cursor: pointer;
     }
 
-    button:active { background: #eee; }
+    .answers button:disabled { opacity: .8; }
+    .answers button.selected { border-color: #333; background: #eeeae2; }
 
-    #result {
-      margin-top: 15px;
-      font-weight: bold;
+    .result { margin-top: 12px; font-size: 14px; font-weight: bold; }
+
+    .progress {
+      height: 8px;
+      background: #e6e2da;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: #b58b45;
+      transition: width .3s;
+    }
+
+    .footer {
+      text-align: center;
+      color: #888;
+      font-size: 12px;
+      margin-top: 24px;
     }
   </style>
 </head>
 <body>
-  <main class="app">
-    <section class="header">
-      <h1>Московский уровень</h1>
-      <div class="muted">Узнай, насколько хорошо ты знаешь Москву</div>
-      <div class="score">⭐ Твои баллы: <span id="score">0</span></div>
-    </section>
+<main class="app">
 
-    <section class="card">
-      <h2>Задание 1 из 3</h2>
-      <p>На какой станции метро находится эта локация?</p>
+  <header class="hero">
+    <div class="tag">ТВОЙ ГОРОД. ТВОЙ УРОВЕНЬ.</div>
+    <h1>Московский<br>уровень</h1>
+    <div class="subtitle">Проверь, насколько хорошо ты знаешь Москву</div>
 
-      <div class="photo">
-        Здесь появится фотография<br>московской локации
+    <div class="stats">
+      <div class="stat">
+        <small>Твои баллы</small>
+        <strong id="score">0 ⭐</strong>
       </div>
+      <div class="stat">
+        <small>Твой статус</small>
+        <strong id="level">Турист</strong>
+      </div>
+    </div>
+  </header>
 
+  <div class="section-title">
+    <h2>Задания дня</h2>
+    <span id="counter">0 из 3</span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <section id="tasks"></section>
+
+  <div class="footer">
+    МОСКОВСКИЙ УРОВЕНЬ · ДЕМО-ВЕРСИЯ
+  </div>
+</main>
+
+<script>
+const questions = [
+  {
+    place: "Тестовая фотография локации №1",
+    answers: ["Арбатская", "Китай-город", "Парк культуры"],
+    correct: 1
+  },
+  {
+    place: "Тестовая фотография локации №2",
+    answers: ["ВДНХ", "Театральная", "Киевская"],
+    correct: 0
+  },
+  {
+    place: "Тестовая фотография локации №3",
+    answers: ["Маяковская", "Курская", "Сокольники"],
+    correct: 2
+  }
+];
+
+let score = 0;
+let completed = 0;
+
+function getLevel(points) {
+  if (points >= 150) return "Легенда";
+  if (points >= 90) return "Знаток";
+  if (points >= 50) return "Коренной";
+  if (points >= 25) return "Местный";
+  if (points >= 10) return "Приезжий";
+  return "Турист";
+}
+
+function renderTasks() {
+  const container = document.getElementById("tasks");
+
+  questions.forEach((question, index) => {
+    const card = document.createElement("article");
+    card.className = "task";
+    card.innerHTML = `
+      <div class="task-top">
+        <span>ЗАДАНИЕ ${index + 1}</span>
+        <span>+3 балла</span>
+      </div>
+      <div class="photo">${question.place}<br>Фото добавим позже</div>
+      <div class="question">Какая станция метро ближе всего?</div>
       <div class="answers">
-        <button onclick="answer(this, false)">Арбатская</button>
-        <button onclick="answer(this, true)">Китай-город</button>
-        <button onclick="answer(this, false)">Парк культуры</button>
+        ${question.answers.map((answer, i) =>
+          `<button type="button" data-index="${i}">${answer}</button>`
+        ).join("")}
       </div>
+      <div class="result" aria-live="polite"></div>
+    `;
 
-      <div id="result"></div>
-    </section>
-  </main>
+    const buttons = card.querySelectorAll("button");
+    const result = card.querySelector(".result");
 
-  <script>
-    let score = 0;
-    let answered = false;
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.disabled) return;
 
-    function answer(button, correct) {
-      if (answered) return;
-      answered = true;
+        const choice = Number(button.dataset.index);
+        buttons.forEach(b => b.disabled = true);
+        button.classList.add("selected");
 
-      if (correct) {
-        score += 3;
-        document.getElementById("score").textContent = score;
-        document.getElementById("result").textContent =
-          "Верно! +3 балла 🎉";
-      } else {
-        document.getElementById("result").textContent =
-          "Пока неверно! Попробуй следующее задание.";
-      }
-    }
+        if (choice === question.correct) {
+          score += 3;
+          result.textContent = "Верно! +3 балла ⭐";
+        } else {
+          result.textContent =
+            "Ответ не совпал. Правильный вариант: " +
+            question.answers[question.correct];
+        }
 
-    if (window.Telegram?.WebApp) {
-      Telegram.WebApp.ready();
-      Telegram.WebApp.expand();
-    }
-  </script>
+        completed++;
+        document.getElementById("score").textContent = score + " ⭐";
+        document.getElementById("level").textContent = getLevel(score);
+        document.getElementById("counter").textContent =
+          completed + " из 3";
+        document.getElementById("progress").style.width =
+          (completed / 3 * 100) + "%";
+
+        if (completed === 3) {
+          result.textContent += " Все задания пройдены!";
+        }
+      });
+    });
+
+    container.appendChild(card);
+  });
+}
+
+renderTasks();
+
+if (window.Telegram?.WebApp) {
+  Telegram.WebApp.ready();
+  Telegram.WebApp.expand();
+}
+</script>
 </body>
 </html>
