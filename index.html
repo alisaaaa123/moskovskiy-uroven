@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f0e8">
-  <meta name="description" content="Демо-версия игры «Московский уровень».">
-  <title>Московский уровень — демо</title>
+  <meta name="description" content="Демо-игра «Московский уровень»: места Москвы и ближайшие станции метро.">
+  <title>Московский уровень</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
   <style>
     :root {
       color-scheme: light;
@@ -28,20 +30,29 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       min-width: 320px;
       margin: 0;
       padding: 22px 16px 42px;
-      background: radial-gradient(ellipse at 100% 0%, rgb(165 44 59 / 5%), transparent 34rem), var(--cream);
+      background:
+        radial-gradient(ellipse at 100% 0%, rgb(165 44 59 / 5%), transparent 34rem),
+        var(--cream);
       color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
     }
 
     button { font: inherit; }
-    .app { width: min(100%, 520px); margin: 0 auto; }
+
+    .app {
+      width: min(100%, 520px);
+      margin: 0 auto;
+    }
 
     .masthead {
       display: flex;
@@ -56,8 +67,19 @@
       text-transform: uppercase;
     }
 
-    .masthead-mark { display: inline-flex; align-items: center; gap: 8px; }
-    .masthead-mark::before { width: 8px; height: 8px; border-radius: 50%; background: var(--red); content: ""; }
+    .masthead-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .masthead-mark::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      content: "";
+    }
 
     .demo-chip {
       display: inline-flex;
@@ -91,13 +113,27 @@
       height: 250px;
       border: 1px solid rgb(255 255 255 / 9%);
       border-radius: 50%;
-      box-shadow: 0 0 0 25px rgb(255 255 255 / 2%), 0 0 0 52px rgb(255 255 255 / 2%);
+      box-shadow:
+        0 0 0 25px rgb(255 255 255 / 2%),
+        0 0 0 52px rgb(255 255 255 / 2%);
       content: "";
       pointer-events: none;
     }
 
-    .hero-kicker { position: relative; z-index: 1; color: #e4b9bd; font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
-    h1, h2, .question-title { font-family: var(--serif); font-weight: 600; }
+    .hero-kicker {
+      position: relative;
+      z-index: 1;
+      color: #e4b9bd;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, .question-title {
+      font-family: var(--serif);
+      font-weight: 600;
+    }
 
     h1 {
       position: relative;
@@ -109,230 +145,897 @@
       line-height: 1.02;
     }
 
-    .hero-copy { position: relative; z-index: 1; max-width: 350px; margin: 0; color: #d3d0c9; font-size: 13px; line-height: 1.65; }
-    .hero-stats { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 23px; }
-
-    .hero-stat { min-width: 0; padding: 12px 13px; border: 1px solid rgb(255 255 255 / 9%); border-radius: 14px; background: rgb(255 255 255 / 5%); }
-    .hero-stat small { display: block; color: #c3c0b9; font-size: 10px; letter-spacing: .04em; }
-    .hero-stat strong { display: block; min-height: 35px; margin-top: 5px; color: var(--paper); font-size: 14px; font-weight: 700; line-height: 1.3; }
-
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin: 29px 3px 12px; }
-    .section-heading h2 { margin: 0; font-size: 28px; letter-spacing: -.035em; line-height: 1.1; }
-    .section-heading p { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
-    .counter { flex: 0 0 auto; padding-bottom: 3px; color: var(--graphite); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
-
-    .progress-wrap { height: 5px; overflow: hidden; margin: 0 3px 16px; border-radius: 99px; background: #e2dbd0; }
-    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--red); transition: width .35s ease; }
-
-    .task-card { overflow: hidden; margin-bottom: 16px; border: 1px solid rgb(65 54 43 / 5%); border-radius: 22px; background: var(--paper); box-shadow: 0 8px 24px rgb(48 38 28 / 5%); }
-    .task-card.is-entering { animation: card-enter .3s ease both; }
-    .task-content { padding: 18px 18px 19px; }
-    .task-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .task-number { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-    .verified-pill { flex: 0 0 auto; padding: 6px 8px; border-radius: 99px; background: var(--red-pale); color: var(--red-dark); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-
-    .photo-placeholder {
+    .hero-copy {
       position: relative;
+      z-index: 1;
+      max-width: 350px;
+      margin: 0;
+      color: #d3d0c9;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 1;
       display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 23px;
+    }
+
+    .hero-stat {
+      min-width: 0;
+      padding: 12px 13px;
+      border: 1px solid rgb(255 255 255 / 9%);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 5%);
+    }
+
+    .hero-stat small {
+      display: block;
+      color: #c3c0b9;
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+
+    .hero-stat strong {
+      display: block;
+      min-height: 35px;
+      margin-top: 5px;
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 14px;
+      margin: 29px 3px 12px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -.035em;
+      line-height: 1.1;
+    }
+
+    .section-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .counter {
+      flex: 0 0 auto;
+      padding-bottom: 3px;
+      color: var(--graphite);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-path {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 0 3px 14px;
+    }
+
+    .day-step {
+      min-width: 0;
+      padding: 9px 6px 8px;
+      border: 1px solid #e5ded3;
+      border-radius: 11px;
+      background: rgb(255 253 249 / 60%);
+      color: #8a8379;
+      text-align: center;
+    }
+
+    .day-step strong {
+      display: block;
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .day-step span {
+      display: block;
+      margin-top: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .day-step.is-current {
+      border-color: rgb(165 44 59 / 42%);
+      background: #fffaf7;
+      color: var(--red-dark);
+      box-shadow: 0 3px 12px rgb(165 44 59 / 7%);
+    }
+
+    .day-step.is-done {
+      border-color: #d8dfd7;
+      background: #f1f4ef;
+      color: #49604e;
+    }
+
+    .progress-wrap {
+      height: 5px;
+      overflow: hidden;
+      margin: 0 3px 16px;
+      border-radius: 99px;
+      background: #e2dbd0;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--red);
+      transition: width .35s ease;
+    }
+
+    .task-card {
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgb(65 54 43 / 5%);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgb(48 38 28 / 5%);
+    }
+
+    .task-card.is-entering,
+    .completion-panel.is-entering {
+      animation: card-enter .3s ease both;
+    }
+
+    .task-content { padding: 18px 18px 19px; }
+
+    .task-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .task-number {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .task-points {
+      flex: 0 0 auto;
+      padding: 6px 8px;
+      border-radius: 99px;
+      background: var(--red-pale);
+      color: var(--red-dark);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .photo-frame {
+      position: relative;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      align-content: end;
-      padding: 19px;
-      border: 1px solid #e6d9cc;
+      margin: 0;
       border-radius: 16px;
+      background:
+        linear-gradient(145deg, #eee5d9, #f7f1e8 54%, #e5ded3);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--photo-position, center);
+    }
+
+    .photo-frame img[hidden] { display: none; }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: end;
+      padding: 18px;
       background:
         linear-gradient(135deg, transparent 0 48%, rgb(165 44 59 / 7%) 48% 49%, transparent 49% 100%),
         linear-gradient(35deg, transparent 0 60%, rgb(37 37 34 / 5%) 60% 61%, transparent 61% 100%),
         linear-gradient(145deg, #eee5d9, #f7f1e8 54%, #e5ded3);
-      isolation: isolate;
     }
 
-    .photo-placeholder::before, .photo-placeholder::after { position: absolute; z-index: -1; border: 1px solid rgb(132 35 49 / 18%); content: ""; pointer-events: none; }
-    .photo-placeholder::before { top: 19px; right: 23px; width: 95px; height: 122px; border-radius: 48px 48px 6px 6px; box-shadow: inset 0 0 0 9px rgb(255 253 249 / 26%); }
-    .photo-placeholder::after { top: 38px; right: 49px; width: 42px; height: 83px; border-radius: 24px 24px 2px 2px; background: rgb(255 253 249 / 18%); }
-    .photo-index { position: absolute; top: 15px; left: 15px; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgb(37 37 34 / 14%); border-radius: 50%; color: var(--red-dark); font-family: var(--serif); font-size: 15px; }
-    .photo-label { display: block; margin-bottom: 5px; color: var(--red-dark); font-size: 9px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    .photo-title { display: block; max-width: 230px; color: var(--graphite); font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; }
-    .photo-note { display: block; margin-top: 5px; color: #68635c; font-size: 10px; line-height: 1.4; }
-
-    .photo-real { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #e5ded3; }
-    .photo-real img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--photo-position, center); }
-    .photo-real img[hidden] { display: none; }
-    .photo-caption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; min-height: 82px; flex-direction: column; justify-content: end; padding: 25px 13px 12px; background: linear-gradient(transparent, rgb(25 24 23 / 76%)); color: white; }
-    .photo-location { font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.2; }
-    .photo-credit { margin-top: 5px; color: #817b72; font-size: 8px; line-height: 1.45; }
-    .photo-credit a { color: var(--red-dark); text-decoration: underline; text-underline-offset: 2px; }
-    .photo-fallback { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; background: linear-gradient(145deg, #eee5d9, #f7f1e8 54%, #e5ded3); color: var(--graphite); text-align: center; }
     .photo-fallback[hidden] { display: none; }
-    .photo-fallback strong { font-family: var(--serif); font-size: 21px; }
-    .photo-fallback span { margin-top: 5px; color: #68635c; font-size: 10px; line-height: 1.5; }
 
-    .question-label { margin: 18px 0 7px; color: var(--red-dark); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    .question-title { margin: 0; font-size: 23px; letter-spacing: -.025em; line-height: 1.25; }
-    .question-note { margin: 8px 0 14px; color: var(--muted); font-size: 11px; line-height: 1.55; }
-    .answers { display: grid; gap: 8px; }
+    .photo-fallback::before {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 83px;
+      height: 112px;
+      border: 1px solid rgb(132 35 49 / 18%);
+      border-radius: 45px 45px 6px 6px;
+      box-shadow: inset 0 0 0 9px rgb(255 253 249 / 26%);
+      content: "";
+    }
+
+    .photo-fallback small {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 5px;
+      color: var(--red-dark);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .photo-fallback strong {
+      position: relative;
+      z-index: 1;
+      max-width: 240px;
+      color: var(--graphite);
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .photo-caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      min-height: 76px;
+      align-items: end;
+      padding: 24px 14px 12px;
+      background: linear-gradient(transparent, rgb(25 24 23 / 72%));
+      color: white;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .photo-caption[hidden] { display: none; }
+
+    .question-label {
+      margin: 18px 0 7px;
+      color: var(--red-dark);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .question-title {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+
+    .question-note {
+      margin: 8px 0 14px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .answers {
+      display: grid;
+      gap: 8px;
+    }
+
+    .answer-button {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbf9f5;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
 
     .answer-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  border-color: #d9d2c8;
-  background: #fff;
-}
+      transform: translateY(-1px);
+      border-color: #bdb5a9;
+      background: #fff;
+    }
 
-    .answer-button:hover:not(:disabled) { transform: translateY(-1px); border-color: rgb(165 44 59 / 48%); background: #fff; }
-    .answer-button:focus-visible, .next-button:focus-visible { outline: 3px solid rgb(165 44 59 / 25%); outline-offset: 3px; }
+    .answer-button:focus-visible,
+    .next-button:focus-visible {
+      outline: 2px solid #77736b;
+      outline-offset: 3px;
+    }
+
     .answer-button:disabled { cursor: default; }
-    .answer-index { display: grid; width: 24px; height: 24px; flex: 0 0 auto; place-items: center; border: 1px solid #e3ddd3; border-radius: 50%; color: var(--muted); font-size: 10px; font-weight: 800; }
-    .answer-text { flex: 1; font-size: 13px; font-weight: 700; }
-    .answer-button.is-selected { border-color: var(--red); background: var(--red-pale); color: var(--red-dark); }
-    .answer-button.is-selected .answer-index { border-color: var(--red); background: var(--red); color: white; }
 
-    .result-message { display: none; margin: 13px 0 0; padding: 12px 13px; border-left: 3px solid var(--red); border-radius: 0 10px 10px 0; background: #f8f1eb; color: #514b44; font-size: 11px; line-height: 1.55; }
+    .answer-index {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #e3ddd3;
+      border-radius: 50%;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .answer-text {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .answer-button.is-selected {
+      border-color: #8b847a;
+      background: #f0ede7;
+      color: var(--graphite);
+    }
+
+    .answer-button.is-selected .answer-index {
+      border-color: #8b847a;
+      background: #8b847a;
+      color: white;
+    }
+
+    .result-message {
+      display: none;
+      margin: 13px 0 0;
+      padding: 12px 13px;
+      border-left: 3px solid var(--red);
+      border-radius: 0 10px 10px 0;
+      background: #f8f1eb;
+      color: #514b44;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
     .result-message.is-visible { display: block; }
     .result-message strong { color: var(--graphite); }
 
-    .next-button { display: flex; width: 100%; min-height: 48px; justify-content: center; align-items: center; gap: 9px; margin-top: 12px; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--red); color: white; cursor: pointer; font-size: 12px; font-weight: 800; transition: background .18s ease, transform .18s ease; }
-    .next-button:hover { transform: translateY(-1px); background: var(--red-dark); }
+    .next-button {
+      display: flex;
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--red);
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .next-button:hover {
+      transform: translateY(-1px);
+      background: var(--red-dark);
+    }
+
     .next-button[hidden] { display: none; }
 
-    .completion-panel { margin: 4px 0 16px; padding: 25px 21px; border: 1px solid rgb(165 44 59 / 18%); border-radius: 22px; background: linear-gradient(145deg, #fffaf6, #f7e9e9); text-align: center; animation: card-enter .4s ease both; }
+    .completion-panel {
+      margin: 4px 0 16px;
+      padding: 25px 21px;
+      border: 1px solid rgb(165 44 59 / 18%);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fffaf6, #f7e9e9);
+      text-align: center;
+    }
+
     .completion-panel[hidden] { display: none; }
-    .completion-kicker { color: var(--red-dark); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    .completion-panel h2 { margin: 8px 0 6px; font-size: 29px; line-height: 1.12; }
-    .completion-panel p { max-width: 340px; margin: 0 auto; color: #625a53; font-size: 12px; line-height: 1.6; }
-    .final-score { display: inline-flex; align-items: baseline; gap: 8px; margin: 18px 0 14px; padding: 10px 17px; border: 1px solid rgb(165 44 59 / 18%); border-radius: 14px; background: rgb(255 253 249 / 72%); color: var(--red-dark); }
-    .final-score strong { font-family: var(--serif); font-size: 36px; line-height: 1; }
-    .final-score span { font-size: 11px; font-weight: 800; }
-    .summary-status { margin: 0 auto 19px; padding: 14px 15px; border: 1px solid rgb(165 44 59 / 14%); border-radius: 15px; background: rgb(255 253 249 / 70%); text-align: left; }
-    .summary-status-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .summary-status small { display: block; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    .summary-status strong { display: block; margin-top: 4px; color: var(--red-dark); font-family: var(--serif); font-size: 21px; line-height: 1.15; }
-    .next-rank-note { color: #625a53; font-size: 10px; line-height: 1.45; text-align: right; }
-    .route-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 13px; color: var(--graphite); font-family: var(--serif); font-size: 20px; text-align: left; }
-    .route-heading span { color: var(--muted); font-family: var(--sans); font-size: 9px; font-weight: 700; }
-    .rank-route { position: relative; margin: 0; padding: 0; list-style: none; text-align: left; }
-    .rank-step { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 11px; min-height: 43px; padding: 0 0 13px; }
-    .rank-step:not(:last-child)::after { position: absolute; top: 21px; bottom: -1px; left: 10px; width: 2px; background: #e4ddd3; content: ""; }
-    .rank-node { position: relative; z-index: 1; display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid #d9d1c6; border-radius: 50%; background: #f6f1e9; color: #8b847a; font-size: 9px; font-weight: 800; }
-    .rank-step.is-current .rank-node { border-color: var(--red); background: var(--red); color: #fff; box-shadow: 0 0 0 4px rgb(165 44 59 / 12%); }
-    .rank-step.is-passed .rank-node { border-color: #48604f; background: #48604f; color: #fff; }
-    .rank-step.is-current::after, .rank-step.is-passed:not(:last-child)::after { background: #b7656d; }
-    .rank-step-content { min-width: 0; padding-top: 1px; }
-    .rank-step-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: #4f4a44; font-size: 11px; font-weight: 800; line-height: 1.35; }
-    .rank-step-title > span:last-child { color: #878178; font-size: 9px; font-weight: 600; white-space: nowrap; }
+
+    .completion-kicker {
+      color: var(--red-dark);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .completion-panel h2 {
+      margin: 8px 0 6px;
+      font-size: 29px;
+      line-height: 1.12;
+    }
+
+    .completion-panel > p {
+      max-width: 340px;
+      margin: 0 auto;
+      color: #625a53;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .final-score {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 18px 0 14px;
+      padding: 10px 17px;
+      border: 1px solid rgb(165 44 59 / 18%);
+      border-radius: 14px;
+      background: rgb(255 253 249 / 72%);
+      color: var(--red-dark);
+    }
+
+    .final-score strong {
+      font-family: var(--serif);
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .final-score span {
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .summary-status {
+      margin: 0 auto 19px;
+      padding: 14px 15px;
+      border: 1px solid rgb(165 44 59 / 14%);
+      border-radius: 15px;
+      background: rgb(255 253 249 / 70%);
+      text-align: left;
+    }
+
+    .summary-status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-status small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .summary-status strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--red-dark);
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.15;
+    }
+
+    .next-rank-note {
+      color: #625a53;
+      font-size: 10px;
+      line-height: 1.45;
+      text-align: right;
+    }
+
+    .route-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0 0 13px;
+      color: var(--graphite);
+      font-family: var(--serif);
+      font-size: 20px;
+      text-align: left;
+    }
+
+    .route-heading span {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .rank-route {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+
+    .rank-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 11px;
+      min-height: 43px;
+      padding: 0 0 13px;
+    }
+
+    .rank-step:not(:last-child)::after {
+      position: absolute;
+      top: 21px;
+      bottom: -1px;
+      left: 10px;
+      width: 2px;
+      background: #e4ddd3;
+      content: "";
+    }
+
+    .rank-node {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border: 1px solid #d9d1c6;
+      border-radius: 50%;
+      background: #f6f1e9;
+      color: #8b847a;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .rank-step.is-current .rank-node {
+      border-color: var(--red);
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgb(165 44 59 / 12%);
+    }
+
+    .rank-step.is-passed .rank-node {
+      border-color: #48604f;
+      background: #48604f;
+      color: #fff;
+    }
+
+    .rank-step.is-current::after,
+    .rank-step.is-passed:not(:last-child)::after {
+      background: #b7656d;
+    }
+
+    .rank-step-content {
+      min-width: 0;
+      padding-top: 1px;
+    }
+
+    .rank-step-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      color: #4f4a44;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .rank-step-title > span:last-child {
+      color: #878178;
+      font-size: 9px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
     .rank-step.is-current .rank-step-title { color: var(--red-dark); }
-    .rank-current-label { display: inline-block; margin-left: 5px; color: var(--red); font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .rank-progress { position: relative; height: 4px; margin-top: 7px; border-radius: 99px; background: #e8dfd7; }
-    .rank-progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--red); }
-    .rank-progress-dot { position: absolute; top: 50%; left: 0; width: 11px; height: 11px; border: 2px solid var(--paper); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 1px var(--red); transform: translate(-50%, -50%); }
-    .route-explainer { margin: 6px 0 0 !important; color: #7a736b !important; font-size: 9px !important; text-align: left; }
-    .return-note { margin-top: 18px; color: var(--graphite); font-family: var(--serif); font-size: 17px; font-weight: 600; }
 
-    .footer { margin: 23px 8px 0; color: #827d74; font-size: 10px; line-height: 1.65; text-align: center; }
-    .footer strong { display: block; margin-bottom: 4px; color: var(--graphite); font-size: 9px; letter-spacing: .16em; }
+    .rank-current-label {
+      display: inline-block;
+      margin-left: 5px;
+      color: var(--red);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
 
-    @keyframes card-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .rank-progress {
+      position: relative;
+      height: 4px;
+      margin-top: 7px;
+      border-radius: 99px;
+      background: #e8dfd7;
+    }
+
+    .rank-progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--red);
+    }
+
+    .rank-progress-dot {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 1px var(--red);
+      transform: translate(-50%, -50%);
+    }
+
+    .timer-note {
+      margin: 17px 0 0;
+      padding: 11px 12px;
+      border: 1px solid rgb(165 44 59 / 13%);
+      border-radius: 12px;
+      background: rgb(255 253 249 / 75%);
+      color: #625a53;
+      font-size: 10px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    .timer-note strong { color: var(--red-dark); }
+
+    .return-note {
+      margin: 16px 0 0 !important;
+      color: var(--graphite) !important;
+      font-family: var(--serif);
+      font-size: 17px !important;
+      font-weight: 600;
+    }
+
+    .footer {
+      margin: 23px 8px 0;
+      color: #827d74;
+      font-size: 10px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .footer strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--graphite);
+      font-size: 9px;
+      letter-spacing: .16em;
+    }
+
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     @media (max-width: 380px) {
       body { padding: 14px 12px 30px; }
       .hero { padding: 23px 19px 19px; }
       .task-content { padding: 15px; }
-      .photo-placeholder { min-height: 0; }
       .section-heading h2 { font-size: 25px; }
+      .day-step { padding-right: 3px; padding-left: 3px; }
+      .day-step span { font-size: 8px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <main class="app">
     <div class="masthead">
       <span class="masthead-mark">Городская игра</span>
-      <span class="demo-chip">Демо · 3 факта проверены</span>
+      <span class="demo-chip">4 дня · 12 мест</span>
     </div>
 
     <header class="hero">
       <div class="hero-kicker">Твой город. Твой уровень.</div>
       <h1>Московский<br>уровень</h1>
-      <p class="hero-copy">Три коротких вопроса о знаковых местах Москвы. Отвечай по одному — и смотри, как меняется твой результат.</p>
-      <div class="hero-stats" aria-label="Статус демо-игры">
-        <div class="hero-stat"><small>Очки в этой игре</small><strong id="score">0</strong></div>
-        <div class="hero-stat"><small>Твой статус сейчас</small><strong id="currentStatus">Турист</strong></div>
+      <p class="hero-copy">Узнавай места Москвы и проверяй, у какой станции метро они находятся. Каждый день — новый маршрут.</p>
+      <div class="hero-stats" aria-label="Твой результат">
+        <div class="hero-stat">
+          <small>Всего очков</small>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hero-stat">
+          <small>Твой статус</small>
+          <strong id="currentStatus">Турист</strong>
+        </div>
       </div>
     </header>
 
     <section aria-labelledby="tasksHeading">
       <div class="section-heading">
-        <div><h2 id="tasksHeading">Задания дня</h2><p>Карточки открываются по одной</p></div>
+        <div>
+          <h2 id="tasksHeading">Задания дня</h2>
+          <p id="daySubtitle">Новые места Москвы каждый день</p>
+        </div>
         <span class="counter" id="counter" aria-live="polite">0 из 3</span>
       </div>
-      <div class="progress-wrap" role="progressbar" aria-label="Демо-задания пройдены" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="progressBar">
+
+      <div class="day-path" id="dayPath" aria-label="Твой путь по заданиям"></div>
+
+      <div class="progress-wrap" role="progressbar" aria-label="Прогресс заданий дня" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="progressBar">
         <div class="progress-fill" id="progress"></div>
       </div>
+
       <div id="tasks"></div>
+
       <section class="completion-panel" id="completionPanel" aria-live="polite" tabindex="-1" hidden>
-        <div class="completion-kicker">Демо завершено</div>
-        <h2>Маршрут пройден!</h2>
-        <div class="final-score"><strong id="finalScore">0</strong><span id="finalScoreLabel">баллов за игру</span></div>
-        <p id="correctSummary">Баллы начислялись за правильные ответы.</p>
+        <div class="completion-kicker" id="completionKicker">Результат дня</div>
+        <h2 id="completionTitle">Маршрут пройден!</h2>
+        <div class="final-score">
+          <strong id="dayScore">0</strong>
+          <span id="dayScoreLabel">очков сегодня</span>
+        </div>
+        <p id="correctSummary"></p>
+
         <div class="summary-status">
           <div class="summary-status-top">
-            <div><small>Твой текущий этап</small><strong id="finalStatus">Турист</strong></div>
-            <div class="next-rank-note" id="nextRankNote">До следующего статуса — 10 очков</div>
+            <div>
+              <small>Твой текущий этап</small>
+              <strong id="finalStatus">Турист</strong>
+            </div>
+            <div class="next-rank-note" id="nextRankNote"></div>
           </div>
         </div>
-        <div class="route-heading">Твой путь <span>личный прогресс · без рейтинга</span></div>
+
+        <div class="route-heading">
+          Твой путь
+          <span>личный прогресс</span>
+        </div>
         <ol class="rank-route" id="rankRoute" aria-label="Этапы статуса игрока"></ol>
-        <p class="route-explainer">Точка показывает, где ты сейчас. Верный ответ даёт 3 очка.</p>
-        <p>Пока очки набираются только в этой игре. Чтобы они копились между днями, позже понадобится сохранение профиля.</p>
-        <div class="return-note">Возвращайся завтра за новым заданием</div>
+
+        <p class="timer-note" id="timerNote"></p>
+        <p class="return-note" id="returnNote"></p>
       </section>
     </section>
 
     <footer class="footer">
       <strong>МОСКОВСКИЙ УРОВЕНЬ · ДЕМО-ВЕРСИЯ</strong>
-      За каждый правильный ответ начисляется 3 балла. Это демо: результат хранится только в открытой странице и сбросится после обновления.
+      Прогресс сохраняется в браузере на этом устройстве. Очки не переносятся на другие устройства.
     </footer>
   </main>
 
   <script>
-    // Результат существует только в памяти открытой страницы.
-    const questions = [
+    const DAILY_SETS = [
       {
-        place: "Музей космонавтики",
-        photoAlt: "Музей космонавтики у монумента Покорителям космоса в Москве",
-        photoPosition: "center 54%",
-        explanation: "Музей космонавтики находится у станции метро «ВДНХ», в основании монумента Покорителям космоса.",
-        prompt: "Какая станция метро ближе всего?",
-        answers: ["ВДНХ", "Театральная", "Киевская"],
-        correctIndex: 0,
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%9F%D0%BE%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B0._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B8%D0%BA%D0%B8_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%92%D0%94%D0%9D%D0%A5._%2814746777384%29.jpg/1280px-%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%9F%D0%BE%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B0._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B8%D0%BA%D0%B8_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%92%D0%94%D0%9D%D0%A5._%2814746777384%29.jpg"
+        title: "День 1",
+        questions: [
+          {
+            place: "Музей космонавтики",
+            question: "Какая станция метро ближе всего?",
+            answers: ["ВДНХ", "Театральная", "Киевская"],
+            correctIndex: 0,
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%9F%D0%BE%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B0._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B8%D0%BA%D0%B8_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%92%D0%94%D0%9D%D0%A5._%2814746777384%29.jpg/1280px-%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82_%D0%9F%D0%BE%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%D0%BC_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%D0%B0._%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B8%D0%BA%D0%B8_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%92%D0%94%D0%9D%D0%A5._%2814746777384%29.jpg",
+            photoPosition: "center 54%"
+          },
+          {
+            place: "Третьяковская галерея",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Новокузнецкая", "Третьяковская", "Полянка"],
+            correctIndex: 1,
+            image: "https://upload.wikimedia.org/wikipedia/commons/9/95/Tretyakov_Gallery_Moscow.jpg",
+            photoPosition: "center 54%"
+          },
+          {
+            place: "Большой театр",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Охотный Ряд", "Площадь Революции", "Театральная"],
+            correctIndex: 2,
+            image: "https://images.pexels.com/photos/18492086/pexels-photo-18492086.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            photoPosition: "center 56%"
+          }
+        ]
       },
       {
-        place: "Третьяковская галерея",
-        photoAlt: "Третьяковская галерея в Москве",
-        photoPosition: "center 54%",
-        explanation: "Ближайшая станция метро к Третьяковской галерее — «Третьяковская».",
-        prompt: "Какая станция метро ближе всего?",
-        answers: ["Третьяковская", "Арбатская", "Парк культуры"],
-        correctIndex: 0,
-        image: "https://upload.wikimedia.org/wikipedia/commons/9/95/Tretyakov_Gallery_Moscow.jpg"
+        title: "День 2",
+        questions: [
+          {
+            place: "Памятник Минину и Пожарскому",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Охотный Ряд", "Китай-город", "Площадь Революции"],
+            correctIndex: 2,
+            image: "https://images.pexels.com/photos/6289567/pexels-photo-6289567.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            photoPosition: "center 52%"
+          },
+          {
+            place: "Храм Христа Спасителя",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Кропоткинская", "Боровицкая", "Парк культуры"],
+            correctIndex: 0,
+            image: "https://images.pexels.com/photos/10310700/pexels-photo-10310700.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            photoPosition: "center 50%"
+          },
+          {
+            place: "Цирк Никулина на Цветном бульваре",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Трубная", "Цветной бульвар", "Сухаревская"],
+            correctIndex: 1,
+            image: "https://images.pexels.com/photos/37043615/pexels-photo-37043615.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            photoPosition: "center 38%"
+          }
+        ]
       },
       {
-        place: "Большой театр",
-        photoAlt: "Большой театр в Москве",
-        photoPosition: "center 56%",
-        explanation: "Рядом с Большим театром находится станция «Театральная».",
-        prompt: "Какая станция метро ближе всего?",
-        answers: ["Театральная", "ВДНХ", "Сокольники"],
-        correctIndex: 0,
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Bolshoi_Theatre_-_Moscow_-_2024-8.jpg/1280px-Bolshoi_Theatre_-_Moscow_-_2024-8.jpg",
-        photoCredit: '<a href="https://commons.wikimedia.org/wiki/File:Bolshoi_Theatre_-_Moscow_-_2024-8.jpg" target="_blank" rel="noopener">Фото: Юрий Д.К.</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'
+        title: "День 3",
+        questions: [
+          {
+            place: "Московский планетарий",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Краснопресненская", "Баррикадная", "Маяковская"],
+            correctIndex: 1,
+            image: null
+          },
+          {
+            place: "Московский зоопарк",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Баррикадная", "Краснопресненская", "Улица 1905 года"],
+            correctIndex: 0,
+            image: null
+          },
+          {
+            place: "Государственный музей изобразительных искусств имени А. С. Пушкина",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Боровицкая", "Кропоткинская", "Библиотека имени Ленина"],
+            correctIndex: 1,
+            image: "https://images.pexels.com/photos/12268361/pexels-photo-12268361.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            photoPosition: "center 50%"
+          }
+        ]
+      },
+      {
+        title: "День 4",
+        questions: [
+          {
+            place: "Новодевичий монастырь",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Фрунзенская", "Воробьёвы горы", "Спортивная"],
+            correctIndex: 2,
+            image: "https://images.pexels.com/photos/36530790/pexels-photo-36530790.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            photoPosition: "center 50%"
+          },
+          {
+            place: "Музей русского импрессионизма",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Белорусская", "Динамо", "Маяковская"],
+            correctIndex: 0,
+            image: null
+          },
+          {
+            place: "Мемориальный комплекс на Поклонной горе",
+            question: "Какая станция метро ближе всего?",
+            answers: ["Минская", "Парк Победы", "Кутузовская"],
+            correctIndex: 1,
+            image: "https://images.pexels.com/photos/5057601/pexels-photo-5057601.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            photoPosition: "center 48%"
+          }
+        ]
       }
     ];
 
-    const ranks = [
+    const RANKS = [
       { name: "Турист", from: 0, next: 10 },
       { name: "Приезжий", from: 10, next: 25 },
       { name: "Местный", from: 25, next: 50 },
@@ -341,14 +1044,150 @@
       { name: "Легенда Москвы", from: 150, next: null }
     ];
 
-    const pointsPerAnswer = 3;
-    let completed = 0;
-    let correctAnswers = 0;
-    let score = 0;
+    const POINTS_PER_ANSWER = 3;
+    const STORAGE_KEY = "moskovskiyUrovenProgress";
+    const OLD_STORAGE_KEYS = [
+      "moscowLevelProgress",
+      "moscowLevelProgressV1",
+      "moscowLevelProgress_v1",
+      "moscow-level-progress",
+      "moscow-level-progress-v1",
+      "moscovskiyUrovenProgress"
+    ];
+
+    function localDateKey(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function dateKeyToNumber(key) {
+      const parts = String(key || "").split("-").map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+      return Math.floor(Date.UTC(parts[0], parts[1] - 1, parts[2]) / 86400000);
+    }
+
+    function makeDefaultState() {
+      return {
+        score: 0,
+        startedOn: localDateKey(),
+        answersByDay: DAILY_SETS.map(() => []),
+        dailyPoints: DAILY_SETS.map(() => 0)
+      };
+    }
+
+    function normalizeState(raw) {
+      const state = makeDefaultState();
+      if (!raw || typeof raw !== "object") return state;
+
+      const savedScore = Number(
+        raw.score ?? raw.totalScore ?? raw.totalPoints ?? raw.points ?? 0
+      );
+
+      state.score = Number.isFinite(savedScore) ? Math.max(0, savedScore) : 0;
+
+      const possibleStart = raw.startedOn || raw.startDate || raw.startedAt;
+      if (typeof possibleStart === "string" && /^\d{4}-\d{2}-\d{2}$/.test(possibleStart)) {
+        state.startedOn = possibleStart;
+      }
+
+      const savedAnswers = raw.answersByDay || raw.dayAnswers;
+      if (Array.isArray(savedAnswers)) {
+        state.answersByDay = DAILY_SETS.map((set, dayIndex) => {
+          const source = Array.isArray(savedAnswers[dayIndex]) ? savedAnswers[dayIndex] : [];
+          return set.questions.map((_, taskIndex) => {
+            const value = source[taskIndex];
+            if (value === null || value === undefined) return null;
+            if (typeof value === "boolean") return { correct: value, choiceIndex: -1 };
+            if (typeof value === "object" && typeof value.correct === "boolean") {
+              return {
+                correct: value.correct,
+                choiceIndex: Number.isInteger(value.choiceIndex) ? value.choiceIndex : -1
+              };
+            }
+            return null;
+          });
+        });
+      }
+
+      const savedDailyPoints = raw.dailyPoints || raw.dailyScores;
+      if (Array.isArray(savedDailyPoints)) {
+        state.dailyPoints = DAILY_SETS.map((_, index) => {
+          const points = Number(savedDailyPoints[index] || 0);
+          return Number.isFinite(points) ? Math.max(0, points) : 0;
+        });
+      } else {
+        state.dailyPoints = state.answersByDay.map((answers) =>
+          answers.reduce((sum, answer) => sum + (answer?.correct ? POINTS_PER_ANSWER : 0), 0)
+        );
+      }
+
+      return state;
+    }
+
+    function loadState() {
+      try {
+        const current = localStorage.getItem(STORAGE_KEY);
+        if (current) return normalizeState(JSON.parse(current));
+
+        for (const oldKey of OLD_STORAGE_KEYS) {
+          const oldValue = localStorage.getItem(oldKey);
+          if (oldValue) {
+            const migrated = normalizeState(JSON.parse(oldValue));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        }
+      } catch (error) {
+        console.warn("Не удалось прочитать сохранённый прогресс.", error);
+      }
+
+      return makeDefaultState();
+    }
+
+    let gameState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (error) {
+        console.warn("Не удалось сохранить прогресс в этом браузере.", error);
+      }
+    }
+
+    function getCurrentDayIndex() {
+      const startNumber = dateKeyToNumber(gameState.startedOn);
+      const todayNumber = dateKeyToNumber(localDateKey());
+      if (startNumber === null || todayNumber === null) return 0;
+      return Math.max(0, Math.min(DAILY_SETS.length - 1, todayNumber - startNumber));
+    }
+
+    function getDayAnswers(dayIndex) {
+      const saved = gameState.answersByDay[dayIndex];
+      return Array.isArray(saved) ? saved : [];
+    }
+
+    function getFirstUnanswered(dayIndex) {
+      const answers = getDayAnswers(dayIndex);
+      return DAILY_SETS[dayIndex].questions.findIndex((_, taskIndex) => !answers[taskIndex]);
+    }
+
+    function isDayComplete(dayIndex) {
+      return getDayAnswers(dayIndex).filter(Boolean).length >= DAILY_SETS[dayIndex].questions.length;
+    }
+
+    function allFourDaysComplete() {
+      return DAILY_SETS.every((_, dayIndex) => isDayComplete(dayIndex));
+    }
+
+    function getTotalCorrect() {
+      return gameState.answersByDay.flat().filter((answer) => answer?.correct).length;
+    }
 
     function getRankIndex(points) {
-      for (let i = ranks.length - 1; i >= 0; i -= 1) {
-        if (points >= ranks[i].from) return i;
+      for (let index = RANKS.length - 1; index >= 0; index -= 1) {
+        if (points >= RANKS[index].from) return index;
       }
       return 0;
     }
@@ -362,94 +1201,187 @@
       return "баллов";
     }
 
-    function updateProgress() {
-      const count = `${completed} из ${questions.length}`;
-      document.getElementById("counter").textContent = count;
-      document.getElementById("score").textContent = String(score);
-      document.getElementById("currentStatus").textContent = ranks[getRankIndex(score)].name;
-      document.getElementById("progress").style.width = `${(completed / questions.length) * 100}%`;
-      document.getElementById("progressBar").setAttribute("aria-valuenow", String(completed));
+    function renderDayPath(currentDay) {
+      const path = document.getElementById("dayPath");
+      path.replaceChildren();
+
+      DAILY_SETS.forEach((set, index) => {
+        const step = document.createElement("div");
+        step.className = "day-step";
+        if (index === currentDay) step.classList.add("is-current");
+        if (isDayComplete(index)) step.classList.add("is-done");
+
+        const title = document.createElement("strong");
+        title.textContent = `День ${index + 1}`;
+
+        const points = document.createElement("span");
+        points.textContent = isDayComplete(index)
+          ? `+${gameState.dailyPoints[index]} очков`
+          : index === currentDay
+            ? "ты здесь"
+            : "впереди";
+
+        step.append(title, points);
+        path.append(step);
+      });
     }
 
-    function createTask(question, index) {
+    function updateHeader(dayIndex, taskIndex) {
+      const set = DAILY_SETS[dayIndex];
+      const finished = taskIndex < 0;
+
+      document.getElementById("score").textContent = String(gameState.score);
+      document.getElementById("currentStatus").textContent = RANKS[getRankIndex(gameState.score)].name;
+      document.getElementById("tasksHeading").textContent = set.title;
+      document.getElementById("daySubtitle").textContent = finished
+        ? "Маршрут дня пройден"
+        : "Места Москвы и ближайшие станции метро";
+
+      const answeredCount = getDayAnswers(dayIndex).filter(Boolean).length;
+      document.getElementById("counter").textContent = `${Math.min(answeredCount + (finished ? 0 : 1), 3)} из 3`;
+
+      const progress = document.getElementById("progress");
+      progress.style.width = `${(answeredCount / set.questions.length) * 100}%`;
+      document.getElementById("progressBar").setAttribute("aria-valuenow", String(answeredCount));
+      renderDayPath(dayIndex);
+    }
+
+    function makePhoto(question) {
+      const figure = document.createElement("figure");
+      figure.className = "photo-frame";
+      figure.style.setProperty("--photo-position", question.photoPosition || "center");
+
+      const caption = document.createElement("figcaption");
+      caption.className = "photo-caption";
+      caption.textContent = question.place;
+
+      const fallback = document.createElement("div");
+      fallback.className = "photo-fallback";
+      fallback.hidden = Boolean(question.image);
+
+      const fallbackLabel = document.createElement("small");
+      fallbackLabel.textContent = "Москва";
+
+      const fallbackName = document.createElement("strong");
+      fallbackName.textContent = question.place;
+      fallback.append(fallbackLabel, fallbackName);
+
+      if (question.image) {
+        const image = document.createElement("img");
+        image.src = question.image;
+        image.alt = question.place;
+        image.loading = "lazy";
+        image.addEventListener("error", () => {
+          image.hidden = true;
+          fallback.hidden = false;
+          caption.hidden = true;
+        }, { once: true });
+        figure.append(image);
+      }
+
+      figure.append(fallback, caption);
+      return figure;
+    }
+
+    function makeTaskCard(question, dayIndex, taskIndex) {
       const card = document.createElement("article");
       card.className = "task-card is-entering";
-      card.setAttribute("aria-labelledby", `question-${index + 1}`);
-      card.innerHTML = `
-        <div class="task-content">
-          <div class="task-meta">
-            <span class="task-number">Задание ${String(index + 1).padStart(2, "0")} из ${questions.length}</span>
-            <span class="verified-pill">Факт проверен</span>
-          </div>
-          <figure style="margin:0">
-            <div class="photo-real" style="--photo-position:${question.photoPosition}">
-              <img src="${question.image}" alt="${question.photoAlt}" loading="lazy">
-              <div class="photo-fallback" hidden><strong>${question.place}</strong><span>Фотография временно недоступна. Вопрос и варианты ответа работают.</span></div>
-              <div class="photo-caption"><span class="photo-location">${question.place}</span></div>
-            </div>
-            ${question.photoCredit ? `<figcaption class="photo-credit">${question.photoCredit}</figcaption>` : ""}
-          </figure>
-          <div class="question-label">Демо-вопрос · факт проверен</div>
-          <h3 class="question-title" id="question-${index + 1}"></h3>
-          <p class="question-note">За правильный ответ — ${pointsPerAnswer} балла.</p>
-          <div class="answers" role="group" aria-label="Выберите вариант ответа"></div>
-          <p class="result-message" aria-live="polite"></p>
-          <button class="next-button" type="button" hidden></button>
-        </div>
-      `;
 
-      const questionTitle = card.querySelector(".question-title");
-      const answers = card.querySelector(".answers");
-      const result = card.querySelector(".result-message");
-      const nextButton = card.querySelector(".next-button");
-      const photoImage = card.querySelector(".photo-real img");
-      const photoFallback = card.querySelector(".photo-fallback");
+      const content = document.createElement("div");
+      content.className = "task-content";
 
-      photoImage.addEventListener("error", () => {
-        photoImage.hidden = true;
-        photoFallback.hidden = false;
-      }, { once: true });
+      const meta = document.createElement("div");
+      meta.className = "task-meta";
 
-      questionTitle.textContent = question.prompt;
+      const taskNumber = document.createElement("span");
+      taskNumber.className = "task-number";
+      taskNumber.textContent = `Задание ${String(taskIndex + 1).padStart(2, "0")} из 3`;
+
+      const points = document.createElement("span");
+      points.className = "task-points";
+      points.textContent = `+${POINTS_PER_ANSWER} балла`;
+
+      meta.append(taskNumber, points);
+
+      const label = document.createElement("div");
+      label.className = "question-label";
+      label.textContent = "Задание дня";
+
+      const title = document.createElement("h3");
+      title.className = "question-title";
+      title.textContent = question.question;
+
+      const note = document.createElement("p");
+      note.className = "question-note";
+      note.textContent = "Выбери один вариант ответа.";
+
+      const answers = document.createElement("div");
+      answers.className = "answers";
+      answers.setAttribute("role", "group");
+      answers.setAttribute("aria-label", "Варианты ответа");
+
+      const result = document.createElement("p");
+      result.className = "result-message";
+      result.setAttribute("aria-live", "polite");
+
+      const nextButton = document.createElement("button");
+      nextButton.className = "next-button";
+      nextButton.type = "button";
+      nextButton.hidden = true;
 
       question.answers.forEach((answer, answerIndex) => {
         const button = document.createElement("button");
         button.className = "answer-button";
         button.type = "button";
-        button.innerHTML = `<span class="answer-index" aria-hidden="true">${String.fromCharCode(65 + answerIndex)}</span><span class="answer-text"></span>`;
-        button.querySelector(".answer-text").textContent = answer;
         button.setAttribute("aria-pressed", "false");
+
+        const letter = document.createElement("span");
+        letter.className = "answer-index";
+        letter.setAttribute("aria-hidden", "true");
+        letter.textContent = String.fromCharCode(65 + answerIndex);
+
+        const text = document.createElement("span");
+        text.className = "answer-text";
+        text.textContent = answer;
+
+        button.append(letter, text);
 
         button.addEventListener("click", () => {
           if (button.disabled) return;
 
-          answers.querySelectorAll("button").forEach((option) => {
-            option.disabled = true;
-            option.setAttribute("aria-pressed", "false");
-          });
+          const answersForDay = getDayAnswers(dayIndex);
+          if (answersForDay[taskIndex]) return;
+
+          const correct = answerIndex === question.correctIndex;
+          answersForDay[taskIndex] = { correct, choiceIndex: answerIndex };
+          gameState.answersByDay[dayIndex] = answersForDay;
 
           button.classList.add("is-selected");
           button.setAttribute("aria-pressed", "true");
+          answers.querySelectorAll("button").forEach((option) => {
+            option.disabled = true;
+          });
 
-          completed += 1;
-          const strong = document.createElement("strong");
-          let resultDetail;
-
-          if (answerIndex === question.correctIndex) {
-            score += pointsPerAnswer;
-            correctAnswers += 1;
-            strong.textContent = `Верно · +${pointsPerAnswer} балла.`;
-            resultDetail = ` ${question.explanation}`;
-          } else {
-            strong.textContent = "Ответ не совпал.";
-            resultDetail = ` Правильный вариант: ${question.answers[question.correctIndex]}. ${question.explanation}`;
+          if (correct) {
+            gameState.score += POINTS_PER_ANSWER;
+            gameState.dailyPoints[dayIndex] += POINTS_PER_ANSWER;
           }
 
-          updateProgress();
-          result.replaceChildren(strong, document.createTextNode(resultDetail));
+          saveState();
+          document.getElementById("score").textContent = String(gameState.score);
+          document.getElementById("currentStatus").textContent = RANKS[getRankIndex(gameState.score)].name;
+
+          const message = document.createElement("strong");
+          message.textContent = correct
+            ? `Верно! +${POINTS_PER_ANSWER} балла.`
+            : `Правильный вариант: ${question.answers[question.correctIndex]}.`;
+
+          result.replaceChildren(message);
           result.classList.add("is-visible");
 
-          nextButton.textContent = index + 1 < questions.length ? "Следующее задание →" : "Показать результат →";
+          nextButton.textContent = taskIndex < 2
+            ? "Следующее задание →"
+            : "Показать результат дня →";
           nextButton.hidden = false;
           nextButton.focus();
         });
@@ -458,64 +1390,198 @@
       });
 
       nextButton.addEventListener("click", () => {
-        if (index + 1 < questions.length) {
-          renderTask(index + 1);
-        } else {
-          renderSummary();
-        }
+        renderApp();
+        window.scrollTo({ top: document.getElementById("tasksHeading").offsetTop - 14, behavior: "smooth" });
       });
 
+      content.append(
+        meta,
+        makePhoto(question),
+        label,
+        title,
+        note,
+        answers,
+        result,
+        nextButton
+      );
+
+      card.append(content);
       return card;
     }
 
-    function renderTask(index) {
-      const taskList = document.getElementById("tasks");
-      taskList.replaceChildren(createTask(questions[index], index));
-      document.getElementById("completionPanel").hidden = true;
-    }
-
-    function renderSummary() {
-      document.getElementById("tasks").replaceChildren();
-
-      const rankIndex = getRankIndex(score);
-      const currentRank = ranks[rankIndex];
-      const nextRank = ranks[rankIndex + 1];
-
-      document.getElementById("finalScore").textContent = String(score);
-      document.getElementById("finalScoreLabel").textContent = `${pointsWord(score)} за игру`;
-      document.getElementById("finalStatus").textContent = currentRank.name;
-      document.getElementById("correctSummary").textContent = `Верных ответов: ${correctAnswers} из ${questions.length}. За каждый правильный ответ — ${pointsPerAnswer} балла.`;
-      document.getElementById("nextRankNote").textContent = nextRank
-        ? `До «${nextRank.name}» — ${nextRank.from - score} ${pointsWord(nextRank.from - score)}`
-        : "Максимальный статус открыт";
-
+    function buildRankRoute() {
+      const rankIndex = getRankIndex(gameState.score);
+      const currentRank = RANKS[rankIndex];
+      const nextRank = RANKS[rankIndex + 1];
       const route = document.getElementById("rankRoute");
 
-      route.innerHTML = ranks.map((rank, index) => {
+      route.replaceChildren();
+
+      RANKS.forEach((rank, index) => {
         const isCurrent = index === rankIndex;
         const isPassed = index < rankIndex;
         const range = rank.next ? `${rank.from}–${rank.next - 1}` : `${rank.from}+`;
-        const progress = isCurrent && rank.next
-          ? Math.max(0, Math.min(100, ((score - rank.from) / (rank.next - rank.from)) * 100))
-          : 0;
 
-        const currentLabel = isCurrent
-          ? '<span class="rank-current-label">ты здесь</span>'
-          : "";
+        const item = document.createElement("li");
+        item.className = "rank-step";
+        if (isCurrent) item.classList.add("is-current");
+        if (isPassed) item.classList.add("is-passed");
+        if (isCurrent) item.setAttribute("aria-current", "step");
 
-        const progressBar = isCurrent && rank.next
-          ? `<div class="rank-progress" role="progressbar" aria-label="Прогресс до статуса ${nextRank.name}" aria-valuemin="${rank.from}" aria-valuemax="${rank.next}" aria-valuenow="${score}"><div class="rank-progress-fill" style="width:${progress}%"></div><span class="rank-progress-dot" style="left:${progress}%"></span></div>`
-          : "";
+        const node = document.createElement("span");
+        node.className = "rank-node";
+        node.setAttribute("aria-hidden", "true");
+        node.textContent = isPassed ? "✓" : String(index + 1).padStart(2, "0");
 
-        return `<li class="rank-step${isCurrent ? " is-current" : ""}${isPassed ? " is-passed" : ""}"${isCurrent ? ' aria-current="step"' : ""}><span class="rank-node" aria-hidden="true">${isPassed ? "✓" : String(index + 1).padStart(2, "0")}</span><div class="rank-step-content"><div class="rank-step-title"><span>${rank.name}${currentLabel}</span><span>${range} очков</span></div>${progressBar}</div></li>`;
-      }).join("");
+        const content = document.createElement("div");
+        content.className = "rank-step-content";
 
-      const panel = document.getElementById("completionPanel");
-      panel.hidden = false;
-      panel.focus({ preventScroll: true });
+        const title = document.createElement("div");
+        title.className = "rank-step-title";
+
+        const name = document.createElement("span");
+        name.textContent = rank.name;
+        if (isCurrent) {
+          const label = document.createElement("span");
+          label.className = "rank-current-label";
+          label.textContent = "ты здесь";
+          name.append(" ", label);
+        }
+
+        const threshold = document.createElement("span");
+        threshold.textContent = `${range} очков`;
+        title.append(name, threshold);
+        content.append(title);
+
+        if (isCurrent && rank.next) {
+          const progress = Math.max(0, Math.min(100, ((gameState.score - rank.from) / (rank.next - rank.from)) * 100));
+
+          const bar = document.createElement("div");
+          bar.className = "rank-progress";
+          bar.setAttribute("role", "progressbar");
+          bar.setAttribute("aria-label", `Прогресс до статуса ${nextRank.name}`);
+          bar.setAttribute("aria-valuemin", String(rank.from));
+          bar.setAttribute("aria-valuemax", String(rank.next));
+          bar.setAttribute("aria-valuenow", String(gameState.score));
+
+          const fill = document.createElement("div");
+          fill.className = "rank-progress-fill";
+          fill.style.width = `${progress}%`;
+
+          const dot = document.createElement("span");
+          dot.className = "rank-progress-dot";
+          dot.style.left = `${progress}%`;
+
+          bar.append(fill, dot);
+          content.append(bar);
+        }
+
+        item.append(node, content);
+        route.append(item);
+      });
+
+      document.getElementById("finalStatus").textContent = currentRank.name;
+      document.getElementById("nextRankNote").textContent = nextRank
+        ? `До «${nextRank.name}» — ${nextRank.from - gameState.score} ${pointsWord(nextRank.from - gameState.score)}`
+        : "Максимальный статус открыт";
     }
 
-    renderTask(0);
+    function formatCountdown() {
+      const now = new Date();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const totalSeconds = Math.max(0, Math.floor((midnight.getTime() - now.getTime()) / 1000));
+      const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+      const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+      const seconds = String(totalSeconds % 60).padStart(2, "0");
+      return `${hours}:${minutes}:${seconds}`;
+    }
+
+    function showDaySummary(dayIndex, final = false) {
+      const panel = document.getElementById("completionPanel");
+      const tasks = document.getElementById("tasks");
+      tasks.replaceChildren();
+
+      panel.hidden = false;
+      panel.classList.add("is-entering");
+
+      const dayCorrect = getDayAnswers(dayIndex).filter((answer) => answer?.correct).length;
+      const dayPoints = gameState.dailyPoints[dayIndex] || 0;
+      const isFinal = final || (dayIndex === DAILY_SETS.length - 1 && isDayComplete(dayIndex));
+
+      document.getElementById("completionKicker").textContent = isFinal
+        ? "Четыре дня пройдены"
+        : DAILY_SETS[dayIndex].title;
+      document.getElementById("completionTitle").textContent = isFinal
+        ? "Маршрут завершён!"
+        : "Сегодняшний маршрут пройден!";
+      document.getElementById("dayScore").textContent = `+${dayPoints}`;
+      document.getElementById("dayScoreLabel").textContent = "очков сегодня";
+      document.getElementById("correctSummary").textContent =
+        `Верных ответов сегодня: ${dayCorrect} из 3. Всего у тебя ${gameState.score} ${pointsWord(gameState.score)}.`;
+
+      buildRankRoute();
+
+      const timerNote = document.getElementById("timerNote");
+      const returnNote = document.getElementById("returnNote");
+
+      if (isFinal) {
+        timerNote.hidden = true;
+        returnNote.textContent = "Спасибо, что прошла маршрут по Москве!";
+      } else {
+        timerNote.hidden = false;
+        timerNote.innerHTML = `Следующие задания откроются после полуночи по местному времени. До них: <strong id="countdown">${formatCountdown()}</strong>`;
+        returnNote.textContent = "Возвращайся завтра за новым маршрутом";
+      }
+
+      panel.focus({ preventScroll: true });
+      updateHeader(dayIndex, -1);
+    }
+
+    function renderApp() {
+      const dayIndex = getCurrentDayIndex();
+      const firstUnanswered = getFirstUnanswered(dayIndex);
+
+      document.getElementById("completionPanel").hidden = true;
+      updateHeader(dayIndex, firstUnanswered);
+
+      if (allFourDaysComplete()) {
+        showDaySummary(DAILY_SETS.length - 1, true);
+        return;
+      }
+
+      if (firstUnanswered < 0) {
+        showDaySummary(dayIndex, false);
+        return;
+      }
+
+      const task = DAILY_SETS[dayIndex].questions[firstUnanswered];
+      document.getElementById("tasks").replaceChildren(
+        makeTaskCard(task, dayIndex, firstUnanswered)
+      );
+    }
+
+    function updateCountdown() {
+      const countdown = document.getElementById("countdown");
+      if (countdown) countdown.textContent = formatCountdown();
+
+      const newDayIndex = getCurrentDayIndex();
+      if (newDayIndex !== lastRenderedDay) {
+        lastRenderedDay = newDayIndex;
+        renderApp();
+      }
+    }
+
+    let lastRenderedDay = getCurrentDayIndex();
+    renderApp();
+    window.setInterval(updateCountdown, 1000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        const newDayIndex = getCurrentDayIndex();
+        if (newDayIndex !== lastRenderedDay) lastRenderedDay = newDayIndex;
+        renderApp();
+      }
+    });
 
     if (window.Telegram?.WebApp) {
       window.Telegram.WebApp.ready();
