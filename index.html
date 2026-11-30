@@ -31,9 +31,7 @@
 
     * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       min-width: 320px;
@@ -329,8 +327,7 @@
       overflow: hidden;
       margin: 0;
       border-radius: 16px;
-      background:
-        linear-gradient(145deg, #eee5d9, #f7f1e8 54%, #e5ded3);
+      background: linear-gradient(145deg, #eee5d9, #f7f1e8 54%, #e5ded3);
     }
 
     .photo-frame img {
@@ -789,17 +786,20 @@
       color: #625a53;
       font-size: 10px;
       line-height: 1.55;
-      text-align: left;
+      text-align: center;
     }
 
     .timer-note strong { color: var(--red-dark); }
 
     .return-note {
-      margin: 16px 0 0 !important;
+      display: block;
+      width: 100%;
+      margin: 16px auto 0 !important;
       color: var(--graphite) !important;
       font-family: var(--serif);
       font-size: 17px !important;
       font-weight: 600;
+      text-align: center;
     }
 
     .footer {
@@ -944,8 +944,8 @@
             question: "Какая станция метро ближе всего?",
             answers: ["Охотный Ряд", "Площадь Революции", "Театральная"],
             correctIndex: 2,
-            image: "https://images.pexels.com/photos/18492086/pexels-photo-18492086.jpeg?auto=compress&cs=tinysrgb&w=1600",
-            photoPosition: "center 56%"
+            image: "https://images.pexels.com/photos/32122755/pexels-photo-32122755.jpeg?auto=compress&cs=tinysrgb&w=1600",
+            photoPosition: "center 50%"
           }
         ]
       },
@@ -1391,7 +1391,10 @@
 
       nextButton.addEventListener("click", () => {
         renderApp();
-        window.scrollTo({ top: document.getElementById("tasksHeading").offsetTop - 14, behavior: "smooth" });
+        window.scrollTo({
+          top: document.getElementById("tasksHeading").offsetTop - 14,
+          behavior: "smooth"
+        });
       });
 
       content.append(
@@ -1411,7 +1414,6 @@
 
     function buildRankRoute() {
       const rankIndex = getRankIndex(gameState.score);
-      const currentRank = RANKS[rankIndex];
       const nextRank = RANKS[rankIndex + 1];
       const route = document.getElementById("rankRoute");
 
@@ -1441,6 +1443,7 @@
 
         const name = document.createElement("span");
         name.textContent = rank.name;
+
         if (isCurrent) {
           const label = document.createElement("span");
           label.className = "rank-current-label";
@@ -1454,7 +1457,10 @@
         content.append(title);
 
         if (isCurrent && rank.next) {
-          const progress = Math.max(0, Math.min(100, ((gameState.score - rank.from) / (rank.next - rank.from)) * 100));
+          const progress = Math.max(
+            0,
+            Math.min(100, ((gameState.score - rank.from) / (rank.next - rank.from)) * 100)
+          );
 
           const bar = document.createElement("div");
           bar.className = "rank-progress";
@@ -1480,7 +1486,7 @@
         route.append(item);
       });
 
-      document.getElementById("finalStatus").textContent = currentRank.name;
+      document.getElementById("finalStatus").textContent = RANKS[rankIndex].name;
       document.getElementById("nextRankNote").textContent = nextRank
         ? `До «${nextRank.name}» — ${nextRank.from - gameState.score} ${pointsWord(nextRank.from - gameState.score)}`
         : "Максимальный статус открыт";
@@ -1488,8 +1494,18 @@
 
     function formatCountdown() {
       const now = new Date();
-      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-      const totalSeconds = Math.max(0, Math.floor((midnight.getTime() - now.getTime()) / 1000));
+      const midnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 0
+      );
+
+      const totalSeconds = Math.max(
+        0,
+        Math.floor((midnight.getTime() - now.getTime()) / 1000)
+      );
+
       const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
       const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
       const seconds = String(totalSeconds % 60).padStart(2, "0");
@@ -1498,8 +1514,7 @@
 
     function showDaySummary(dayIndex, final = false) {
       const panel = document.getElementById("completionPanel");
-      const tasks = document.getElementById("tasks");
-      tasks.replaceChildren();
+      document.getElementById("tasks").replaceChildren();
 
       panel.hidden = false;
       panel.classList.add("is-entering");
@@ -1529,7 +1544,8 @@
         returnNote.textContent = "Спасибо, что прошла маршрут по Москве!";
       } else {
         timerNote.hidden = false;
-        timerNote.innerHTML = `Следующие задания откроются после полуночи по местному времени. До них: <strong id="countdown">${formatCountdown()}</strong>`;
+        timerNote.innerHTML =
+          `Следующие задания откроются после полуночи по местному времени. До них: <strong id="countdown">${formatCountdown()}</strong>`;
         returnNote.textContent = "Возвращайся завтра за новым маршрутом";
       }
 
